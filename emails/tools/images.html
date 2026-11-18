@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  Source for the welcome email's image parts. Email clients can't render the site's
+  chrome gradient text, CSS glows or SVG icons, so render-images.mjs screenshots each
+  [data-out] element at 2x and saves it to emails/images/<data-out>.
+  Uses the theme's own critical.css so the look stays in sync with the storefront.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap">
+    <link rel="stylesheet" href="../../assets/critical.css">
+    <style>
+      :root {
+        --font-primary--family: 'Inter', Helvetica, Arial, sans-serif;
+        --font-primary--weight: 400;
+        --color-background: #050407;
+        --color-panel: #0c0a12;
+        --color-foreground: #f1eff6;
+        --color-accent-rgb: 98, 61, 144;
+        --color-accent-light-rgb: 165, 136, 201;
+      }
+
+      body {
+        display: block;
+        padding: 40px;
+        background: #050407;
+      }
+
+      .chrome {
+        animation: none;
+      }
+
+      [data-out] {
+        margin-bottom: 40px;
+      }
+
+      /* Headlines: 520px wide, centred, same type as the site's hero */
+      .headline {
+        width: 520px;
+        padding: 18px 0 14px;
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        background: #050407;
+        font-family: var(--font-primary--family);
+        text-transform: uppercase;
+        line-height: 0.95;
+      }
+
+      .headline .thin {
+        font-size: 30px;
+        font-weight: 300;
+        letter-spacing: 0.02em;
+      }
+
+      .headline .heavy {
+        font-size: 56px;
+        font-weight: 900;
+        letter-spacing: -0.035em;
+        margin-top: 4px;
+      }
+
+      /* Hero: pouch with orbiting gummies on the violet glow */
+      .hero {
+        position: relative;
+        width: 520px;
+        height: 460px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 48%, rgba(98, 61, 144, 0.55), transparent 62%), #050407;
+      }
+
+      .hero__pouch {
+        position: absolute;
+        left: 50%;
+        top: 30px;
+        width: 300px;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7));
+      }
+
+      .hero__gm {
+        position: absolute;
+        filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(130, 60, 220, 0.5));
+      }
+
+      .hero__gm--1 { width: 120px; right: 52px; bottom: 50px; rotate: -14deg; }
+      .hero__gm--2 { width: 86px; left: 58px; top: 130px; rotate: 18deg; }
+      .hero__gm--3 { width: 64px; right: 92px; top: 40px; opacity: 0.85; }
+      .hero__gm--4 { width: 80px; left: 86px; bottom: 44px; rotate: -8deg; }
+
+      /* Brand icons on the email's card colour */
+      .icon {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        background: #050407;
+      }
+
+      .icon svg {
+        width: 52px;
+        height: 52px;
+        overflow: visible;
+        filter: drop-shadow(0 0 10px rgba(98, 61, 144, 0.8));
+      }
+
+      /* Founder monogram */
+      .monogram {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        display: grid;
+        place-items: center;
+        background: #0c0a12;
+      }
+
+      .monogram svg {
+        position: absolute;
+        inset: 8px;
+        width: 80px;
+        height: 80px;
+        filter: drop-shadow(0 0 12px rgba(98, 61, 144, 0.85));
+      }
+
+      .monogram span {
+        position: relative;
+        font-family: var(--font-primary--family);
+        font-size: 28px;
+        font-weight: 300;
+        letter-spacing: 0.08em;
+        padding-left: 0.08em;
+        color: #efe6fa;
+      }
+
+      .logo {
+        width: 180px;
+        background: #050407;
+      }
+
+      .logo img {
+        width: 180px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="mb-metal" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="72">
+          <stop offset="0" stop-color="#c7aef0"/>
+          <stop offset=".55" stop-color="#8c62c4"/>
+          <stop offset="1" stop-color="#623d90"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="logo" data-out="email-logo.png"><img src="../../assets/mb-logo.webp" alt=""></div>
+
+    <div class="headline" data-out="email-headline-welcome.png">
+      <span class="chrome thin">You're on</span>
+      <span class="chrome heavy">The Edge List.</span>
+    </div>
+
+    <div class="headline" data-out="email-headline-taste.png">
+      <span class="chrome thin">Taste</span>
+      <span class="chrome heavy">the edge.</span>
+    </div>
+
+    <div class="hero" data-out="email-hero.jpg">
+      <img class="hero__gm hero__gm--3" src="../../assets/mb-gummy-5.webp" alt="">
+      <img class="hero__pouch" src="../../assets/mb-hero-pouch.webp" alt="">
+      <img class="hero__gm hero__gm--1" src="../../assets/mb-gummy-3.webp" alt="">
+      <img class="hero__gm hero__gm--2" src="../../assets/mb-gummy-2.webp" alt="">
+      <img class="hero__gm hero__gm--4" src="../../assets/mb-gummy-1.webp" alt="">
+    </div>
+
+    <div class="icon" data-out="email-icon-boost.png">
+      <svg viewBox="12 9 60 60"><g fill="none" stroke="url(#mb-metal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 38 42 18l22 20"/><path d="M20 60 42 40l22 20"/></g></svg>
+    </div>
+
+    <div class="icon" data-out="email-icon-sustain.png">
+      <svg viewBox="5 5 74 74"><path fill="none" stroke="url(#mb-metal)" stroke-width="2.6" stroke-linecap="round" d="M42 42c-7-9-12-14-19-14a14 14 0 1 0 0 28c7 0 12-5 19-14s12-14 19-14a14 14 0 1 1 0 28c-7 0-12-5-19-14z"/></svg>
+    </div>
+
+    <div class="icon" data-out="email-icon-focus.png">
+      <svg viewBox="14 14 56 56"><circle cx="42" cy="42" r="22" fill="none" stroke="url(#mb-metal)" stroke-width="2.2"/><circle cx="42" cy="42" r="14" fill="none" stroke="#a588c9" stroke-width="1.4" opacity=".6"/></svg>
+    </div>
+
+    <div class="monogram" data-out="email-founder-pj.png">
+      <svg viewBox="0 0 80 80"><path d="M40 3 72 21.5v37L40 77 8 58.5v-37z" fill="none" stroke="url(#mb-metal)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <span>PJ</span>
+    </div>
+  </body>
+</html>
