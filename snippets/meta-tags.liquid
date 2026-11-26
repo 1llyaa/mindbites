@@ -57,7 +57,7 @@
   >
 {%- endif -%}
 
-{%- if request.page_type == 'product' -%}
+{%- if request.page_type == 'product' and settings.store_mode != 'edge_list' -%}
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>

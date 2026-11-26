@@ -10,6 +10,8 @@
   {% render 'price', target: product.selected_or_first_available_variant %}
 {% enddoc %}
 
+{%- comment -%} Pre-order mode: no price until the product is actually for sale {%- endcomment -%}
+{%- unless settings.store_mode == 'edge_list' -%}
 {%- liquid
   assign compare_at = target.compare_at_price
   assign on_sale = false
@@ -33,6 +35,7 @@
     <span class="price__badge">{{ 'products.sale' | t }}</span>
   {%- endif -%}
 </div>
+{%- endunless -%}
 
 {% stylesheet %}
   .price {

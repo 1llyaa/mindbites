@@ -106,7 +106,7 @@
         </div>
 
         <div class="hero__facts">
-          {%- if section.settings.show_price and product != blank -%}
+          {%- if section.settings.show_price and product != blank and settings.store_mode != 'edge_list' -%}
             <span>
               <b>{{ product.price | money }}</b>
               {{ 'hero.per_pouch' | t }}
