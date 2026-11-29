@@ -77,13 +77,15 @@
     "dose_image": "Leave empty to use the bundled 3, 6 or 9 gummy photo.",
     "fallback_image": "Used when no image is selected.",
     "founder_image": "Leave empty to show the initials in a hexagon.",
-    "store_mode": "Pre-order mode hides add to cart, the cart and checkout, and collects emails for The Edge List instead."
+    "store_mode": "Pre-order mode hides add to cart, the cart and checkout, and collects emails for The Edge List instead.",
+    "anchor": "Lets menus link straight to this section, e.g. our-story becomes /#our-story."
   },
   "labels": {
     "accent": "Accent",
     "accent_light": "Accent highlight",
     "alignment": "Alignment",
     "amount": "Amount",
+    "anchor": "Anchor ID",
     "answer": "Answer",
     "background": "Background",
     "badge": "Badge text",

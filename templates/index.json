@@ -283,20 +283,6 @@
         "perk_3": "Made in the EU"
       }
     },
-    "story": {
-      "type": "image-with-text",
-      "settings": {
-        "fallback_image": "display-stand",
-        "image_fit": "contain",
-        "layout": "image-right",
-        "eyebrow": "A new category",
-        "heading_thin": "Not a pill.",
-        "heading_heavy": "Not a drink.",
-        "text": "<p>MindBites sits between supplements and snacks: a premium gummy you actually want to reach for. Clean energy from caffeine, balanced by L-theanine, backed by tyrosine, citicoline and B vitamins.</p><p>Pocket-sized, precisely dosed and ready when you are.</p>",
-        "button_label": "Our story",
-        "button_link": "/pages/our-story"
-      }
-    },
     "faq": {
       "type": "faq",
       "settings": {
@@ -354,6 +340,66 @@
         "button_label": "Subscribe",
         "fine_print": "One email when pre-orders open. No spam."
       }
+    },
+    "our_story": {
+      "type": "founder",
+      "settings": {
+        "anchor": "our-story",
+        "initials": "PJ",
+        "eyebrow": "Our story",
+        "quote": "I wanted focus I could dose, not a can I had to finish.",
+        "name": "Patrik Jaroš",
+        "role": "Founder & creator of MindBites",
+        "text": "<p>Every way to stay sharp came with a trade-off: too much caffeine, too much sugar, or a crash two hours later. So Patrik took the problem to the lab.</p><p>Eighteen months and 47 prototypes later, MindBites was born: a microdosed gummy you can take three, six or nine at a time, made in the EU and lab-tested batch by batch.</p>"
+      }
+    },
+    "lab_stats": {
+      "type": "stats",
+      "settings": {
+        "eyebrow": "Built in the lab",
+        "heading_thin": "Every claim",
+        "heading_heavy": "starts in the lab."
+      },
+      "blocks": {
+        "iterations": {
+          "type": "_stat",
+          "settings": {
+            "value": "47",
+            "label": "Formula iterations",
+            "text": "Before we locked the recipe."
+          }
+        },
+        "months": {
+          "type": "_stat",
+          "settings": {
+            "value": "18",
+            "label": "Months in R&D",
+            "text": "From first sketch to first pouch."
+          }
+        },
+        "tests": {
+          "type": "_stat",
+          "settings": {
+            "value": "300+",
+            "label": "Lab analyses",
+            "text": "Potency, stability and purity checks."
+          }
+        },
+        "batches": {
+          "type": "_stat",
+          "settings": {
+            "value": "100%",
+            "label": "Batches tested",
+            "text": "Every batch, before it ships."
+          }
+        }
+      },
+      "block_order": [
+        "iterations",
+        "months",
+        "tests",
+        "batches"
+      ]
     }
   },
   "order": [
@@ -363,7 +409,8 @@
     "ingredients",
     "trust",
     "shop",
-    "story",
+    "our_story",
+    "lab_stats",
     "faq",
     "newsletter"
   ]

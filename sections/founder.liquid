@@ -1,4 +1,9 @@
-<div class="section founder">
+<div
+  class="section founder"
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+>
   <div class="founder__panel gcard reveal">
     <div class="founder__portrait">
       {%- if section.settings.image -%}
@@ -138,6 +143,12 @@
 {
   "name": "t:names.founder",
   "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:labels.anchor",
+      "info": "t:info.anchor"
+    },
     {
       "type": "image_picker",
       "id": "image",
