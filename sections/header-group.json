@@ -23,7 +23,7 @@
       "settings": {
         "menu": "main-menu",
         "customer_account_menu": "customer-account-main-menu",
-        "show_search": true,
+        "show_search": false,
         "cta_label": "Join The Edge List",
         "cta_link": "/products/mindbites"
       }
