@@ -23,7 +23,16 @@
     gap: 12px;
   }
 
+  /* Six badges: one row on desktop, two even rows of three on tablets */
+  @media (max-width: 1100px) {
+    .trust-strip__grid:has(> :nth-child(6)) {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 24px;
+    }
+  }
+
   @media (max-width: 460px) {
+    .trust-strip__grid:has(> :nth-child(6)),
     .trust-strip__grid {
       grid-template-columns: repeat(2, 1fr);
       row-gap: 24px;

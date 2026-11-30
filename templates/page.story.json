@@ -171,25 +171,39 @@
       "type": "trust-strip",
       "settings": {},
       "blocks": {
+        "dose": {
+          "type": "_trust-item",
+          "settings": {
+            "badge": "µ",
+            "label": "Microdosed formula"
+          }
+        },
         "gmp": {
           "type": "_trust-item",
           "settings": {
             "badge": "GMP",
-            "label": "GMP certified"
+            "label": "GMP made"
           }
         },
         "haccp": {
           "type": "_trust-item",
           "settings": {
             "badge": "HACCP",
-            "label": "HACCP"
+            "label": "HACCP certified"
           }
         },
         "eu": {
           "type": "_trust-item",
           "settings": {
             "badge": "EU",
-            "label": "Made in the EU"
+            "label": "Made in EU"
+          }
+        },
+        "actives": {
+          "type": "_trust-item",
+          "settings": {
+            "badge": "6",
+            "label": "6 active ingredients"
           }
         },
         "lab": {
@@ -198,21 +212,15 @@
             "badge": "LAB",
             "label": "Lab tested"
           }
-        },
-        "dose": {
-          "type": "_trust-item",
-          "settings": {
-            "badge": "µ",
-            "label": "Microdosed"
-          }
         }
       },
       "block_order": [
+        "dose",
         "gmp",
         "haccp",
         "eu",
-        "lab",
-        "dose"
+        "actives",
+        "lab"
       ]
     },
     "main": {
