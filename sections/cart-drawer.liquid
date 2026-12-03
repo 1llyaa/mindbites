@@ -82,7 +82,7 @@
   }
 
   .cart-drawer__dialog::backdrop {
-    background: rgba(5, 4, 7, 0.6);
+    background: rgba(var(--bg-rgb), 0.6);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
@@ -131,8 +131,8 @@
     height: 40px;
     padding: 0;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(var(--ink-rgb), 0.14);
+    background: rgba(var(--ink-rgb), 0.03);
     color: var(--color-foreground);
     cursor: pointer;
   }
@@ -211,7 +211,7 @@
   }
 
   .cart-drawer__view:hover {
-    color: #fff;
+    color: var(--color-strong);
   }
 {% endstylesheet %}
 

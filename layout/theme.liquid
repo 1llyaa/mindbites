@@ -3,6 +3,9 @@
   <head>
     <script>
       document.documentElement.classList.replace('no-js', 'js');
+      try {
+        if (localStorage.getItem('mb-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
     </script>
 
     {% # Inlined CSS Variables %}

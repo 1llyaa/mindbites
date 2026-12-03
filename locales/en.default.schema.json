@@ -78,7 +78,8 @@
     "fallback_image": "Used when no image is selected.",
     "founder_image": "Leave empty to show the initials in a hexagon.",
     "store_mode": "Pre-order mode hides add to cart, the cart and checkout, and collects emails for The Edge List instead.",
-    "anchor": "Lets menus link straight to this section, e.g. our-story becomes /#our-story."
+    "anchor": "Lets menus link straight to this section, e.g. our-story becomes /#our-story.",
+    "theme_toggle": "Visitors can switch the store to light mode. Their choice is remembered on their device."
   },
   "labels": {
     "accent": "Accent",
@@ -176,7 +177,8 @@
     "tiktok": "TikTok",
     "title": "Title",
     "unit": "Unit",
-    "value": "Value"
+    "value": "Value",
+    "show_theme_toggle": "Show light/dark mode switch"
   },
   "options": {
     "alignment": {

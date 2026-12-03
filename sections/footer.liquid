@@ -171,13 +171,13 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #c9c5d4;
+    border: 1px solid rgba(var(--ink-rgb), 0.12);
+    color: var(--color-soft);
     transition: border-color 0.3s, color 0.3s;
   }
 
   .site-footer__social a:hover {
-    color: #fff;
+    color: var(--color-strong);
     border-color: rgba(var(--color-accent-light-rgb), 0.5);
   }
 
@@ -202,13 +202,13 @@
   }
 
   .site-footer a {
-    color: #c9c5d4;
+    color: var(--color-soft);
     text-decoration: none;
     transition: color 0.25s;
   }
 
   .site-footer a:hover {
-    color: #fff;
+    color: var(--color-strong);
   }
 
   .site-footer__newsletter {
@@ -225,7 +225,7 @@
     font-size: 0.78rem;
     color: var(--color-dim);
     padding-top: clamp(24px, 3vw, 32px);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(var(--ink-rgb), 0.06);
   }
 
   .site-footer__payment {
@@ -246,7 +246,7 @@
     display: inline-flex;
     align-items: center;
     padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(var(--ink-rgb), 0.12);
     border-radius: 999px;
     font-size: 0.72rem;
     letter-spacing: 0.14em;

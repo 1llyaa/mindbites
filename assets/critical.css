@@ -279,7 +279,7 @@ h3 {
   text-transform: uppercase;
   font-size: 0.82rem;
   line-height: 1.9;
-  color: #d9d6e2;
+  color: var(--color-soft);
 }
 
 .lead {
@@ -470,16 +470,16 @@ h3 {
 
 .btn--ghost {
   color: var(--color-foreground);
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: rgba(var(--ink-rgb), 0.03);
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.16);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0 26px;
 }
 
 .btn--ghost:hover {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.4);
+  background: rgba(var(--ink-rgb), 0.06);
 }
 
 .btn--sm {
@@ -512,6 +512,24 @@ h3 {
   justify-content: center;
 }
 
+/* Light mode: the silver pill flips to a dark chrome pill so it keeps its contrast */
+[data-theme='light'] .btn:not(.btn--ghost) {
+  color: #fff;
+  background: linear-gradient(180deg, #3a3248 0%, #1c1727 48%, #0b0910 52%, #241d33 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 12px 28px -12px rgba(var(--color-accent-rgb), 0.8);
+}
+
+[data-theme='light'] .btn:not(.btn--ghost) .ar {
+  background: #fff;
+  color: #0b0910;
+}
+
+/* Light mode: the bundled chrome wordmark is light, so darken it */
+[data-theme='light'] :is(.site-header__logo, .site-footer__logo)[src*='mb-logo'] {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+}
+
 /* Accelerated checkout buttons (PayPal, Apple Pay, Shop Pay...) render in iframes. With the page on
    color-scheme: dark, Chrome paints those light-scheme iframes with an opaque white backdrop, so the
    wrappers opt back into the light scheme. Shopify's custom properties keep the buttons pill-shaped. */
@@ -541,7 +559,7 @@ shopify-accelerated-checkout-cart,
 }
 
 .link:hover {
-  color: #fff;
+  color: var(--color-strong);
   text-decoration-color: currentcolor;
 }
 
@@ -565,7 +583,7 @@ shopify-accelerated-checkout-cart,
 .pill:hover,
 .pill[aria-current='true'] {
   border-color: var(--color-accent-light);
-  color: #fff;
+  color: var(--color-strong);
 }
 
 /** Glass card */
@@ -573,7 +591,7 @@ shopify-accelerated-checkout-cart,
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.028);
+  background: rgba(var(--ink-rgb), 0.028);
   border: 1px solid var(--color-hairline);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -618,7 +636,7 @@ shopify-accelerated-checkout-cart,
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(var(--ink-rgb), 0.07);
   pointer-events: none;
 }
 
@@ -640,7 +658,7 @@ shopify-accelerated-checkout-cart,
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #efe6fa;
+  background: var(--color-tint);
   box-shadow: 0 0 10px 2px rgba(var(--color-accent-light-rgb), 0.9);
   animation: travel-dot 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
@@ -714,7 +732,7 @@ shopify-accelerated-checkout-cart,
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  box-shadow: inset 0 0 80px 30px rgba(5, 4, 7, 0.75);
+  box-shadow: inset 0 0 80px 30px rgba(var(--bg-rgb), 0.75);
 }
 
 .ratio-4-5 {
@@ -761,9 +779,9 @@ shopify-accelerated-checkout-cart,
   width: 100%;
   min-height: 52px;
   padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
   border-radius: var(--style-border-radius-inputs);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--ink-rgb), 0.03);
   color: var(--color-foreground);
   font-size: 1rem;
   transition: border-color 0.25s, background-color 0.25s;
@@ -853,7 +871,7 @@ shopify-accelerated-checkout-cart,
 
 /** Rich text from the editor */
 .rte {
-  color: #d9d6e2;
+  color: var(--color-soft);
   line-height: 1.75;
 }
 
@@ -935,22 +953,22 @@ shopify-accelerated-checkout-cart,
   height: 42px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
   text-decoration: none;
   font-size: 0.9rem;
-  color: #c9c5d4;
+  color: var(--color-soft);
   transition: border-color 0.3s, color 0.3s;
 }
 
 .pagination span a:hover {
   border-color: var(--color-accent-light);
-  color: #fff;
+  color: var(--color-strong);
 }
 
 .pagination span.current {
   background: rgba(var(--color-accent-rgb), 0.3);
   border-color: rgba(var(--color-accent-light-rgb), 0.6);
-  color: #fff;
+  color: var(--color-strong);
 }
 
 /** Product grid (collection, search) */

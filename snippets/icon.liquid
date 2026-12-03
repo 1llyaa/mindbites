@@ -13,6 +13,10 @@
 {%- case name -%}
   {%- when 'arrow' -%}
     <svg class="{{ class }}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'sun' -%}
+    <svg class="{{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+  {%- when 'moon' -%}
+    <svg class="{{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
   {%- when 'cart' -%}
     <svg class="icon {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   {%- when 'search' -%}
@@ -40,7 +44,7 @@
   {%- when 'boost' -%}
     <svg class="brand-icon brand-icon--boost {{ class }}" viewBox="12 9 60 60" aria-hidden="true" focusable="false"><g fill="none" stroke="url(#mb-metal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M20 38 42 18l22 20"/><path class="c2" d="M20 60 42 40l22 20"/></g></svg>
   {%- when 'sustain' -%}
-    <svg class="brand-icon brand-icon--sustain {{ class }}" viewBox="5 5 74 74" aria-hidden="true" focusable="false"><g fill="none" stroke-width="2.6" stroke-linecap="round"><path class="base" stroke="url(#mb-metal)" d="M42 42c-7-9-12-14-19-14a14 14 0 1 0 0 28c7 0 12-5 19-14s12-14 19-14a14 14 0 1 1 0 28c-7 0-12-5-19-14z"/><path class="trace" stroke="#efe6fa" d="M42 42c-7-9-12-14-19-14a14 14 0 1 0 0 28c7 0 12-5 19-14s12-14 19-14a14 14 0 1 1 0 28c-7 0-12-5-19-14z"/></g></svg>
+    <svg class="brand-icon brand-icon--sustain {{ class }}" viewBox="5 5 74 74" aria-hidden="true" focusable="false"><g fill="none" stroke-width="2.6" stroke-linecap="round"><path class="base" stroke="url(#mb-metal)" d="M42 42c-7-9-12-14-19-14a14 14 0 1 0 0 28c7 0 12-5 19-14s12-14 19-14a14 14 0 1 1 0 28c-7 0-12-5-19-14z"/><path class="trace" style="stroke: var(--color-tint)" d="M42 42c-7-9-12-14-19-14a14 14 0 1 0 0 28c7 0 12-5 19-14s12-14 19-14a14 14 0 1 1 0 28c-7 0-12-5-19-14z"/></g></svg>
   {%- when 'focus' -%}
     <svg class="brand-icon brand-icon--focus {{ class }}" viewBox="14 14 56 56" aria-hidden="true" focusable="false"><circle cx="42" cy="42" r="22" fill="none" stroke="url(#mb-metal)" stroke-width="2.2"/><circle class="ring" cx="42" cy="42" r="22" fill="none" stroke="var(--color-accent-light)" stroke-width="1.6"/></svg>
   {%- when 'hex' -%}

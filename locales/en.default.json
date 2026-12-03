@@ -96,7 +96,8 @@
     "use_at_checkout": "Use this gift card at checkout"
   },
   "header": {
-    "menu": "Menu"
+    "menu": "Menu",
+    "theme_toggle": "Switch light or dark mode"
   },
   "hero": {
     "per_pouch": "per pouch",
