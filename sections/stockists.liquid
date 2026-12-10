@@ -1,0 +1,798 @@
+{%- liquid
+  assign stores_with_coords = 0
+  assign city_list = ''
+  for block in section.blocks
+    assign store_city = block.settings.city | strip
+    if store_city == blank
+      assign store_city = 'stockists.other_city' | t
+    endif
+    assign city_list = city_list | append: store_city | append: '|'
+  endfor
+  assign cities = city_list | split: '|' | uniq
+-%}
+
+<stockists-locator class="section stockists {% if section.settings.page_top %}section--page-top{% endif %}">
+  {%- render 'section-heading',
+    eyebrow: section.settings.eyebrow,
+    heading_thin: section.settings.heading_thin,
+    heading_heavy: section.settings.heading_heavy,
+    lead: section.settings.lead,
+    tag: section.settings.heading_tag
+  -%}
+
+  {%- if section.blocks.size > 0 -%}
+    {%- capture map_points -%}
+      [
+      {%- assign first_point = true -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign coords = block.settings.coordinates | replace: ' ', '' | split: ','
+          assign lat = 0
+          assign lng = 0
+          if coords.size == 2
+            assign lat = coords[0] | times: 1.0
+            assign lng = coords[1] | times: 1.0
+          endif
+          if block.settings.directions_url != blank
+            assign directions_url = block.settings.directions_url
+          else
+            assign directions_query = block.settings.name | append: ', ' | append: block.settings.address | append: ', ' | append: block.settings.city | url_encode
+            assign directions_url = 'https://www.google.com/maps/search/?api=1&query=' | append: directions_query
+          endif
+          assign store_city = block.settings.city | strip
+          if store_city == blank
+            assign store_city = 'stockists.other_city' | t
+          endif
+        -%}
+        {%- if lat != 0 and lng != 0 -%}
+          {%- assign stores_with_coords = stores_with_coords | plus: 1 -%}
+          {%- unless first_point -%},{%- endunless -%}
+          {"id":{{ block.id | json }},"lat":{{ lat }},"lng":{{ lng }},"name":{{ block.settings.name | json }},"address":{{ block.settings.address | json }},"city":{{ block.settings.city | json }},"group":{{ store_city | json }},"url":{{ directions_url | json }},"logo":{% if block.settings.logo %}{{ block.settings.logo | image_url: width: 160 | json }}{% else %}null{% endif %},"logoBg":{{ block.settings.logo_background | json }}}
+          {%- assign first_point = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+      ]
+    {%- endcapture -%}
+
+    {%- if section.settings.show_map and stores_with_coords > 0 -%}
+      <div class="stockists__map-wrap gcard reveal">
+        <div
+          class="stockists__map"
+          role="region"
+          aria-label="{{ 'stockists.map_label' | t }}"
+          data-directions-label="{{ 'stockists.directions' | t | escape }}"
+        ></div>
+        <script type="application/json" data-stockists-points>{{ map_points }}</script>
+      </div>
+    {%- endif -%}
+
+    <div class="stockists__list reveal">
+      {%- for city in cities -%}
+        {%- liquid
+          assign city_count = 0
+          for block in section.blocks
+            assign store_city = block.settings.city | strip
+            if store_city == blank
+              assign store_city = 'stockists.other_city' | t
+            endif
+            if store_city == city
+              assign city_count = city_count | plus: 1
+            endif
+          endfor
+        -%}
+        <details class="stockists__city" data-city="{{ city | escape }}"{% if cities.size == 1 %} open{% endif %}>
+          <summary>
+            <h2 class="stockists__city-name">{{ city | escape }}</h2>
+            <span class="stockists__city-count">{{ 'stockists.count' | t: count: city_count }}</span>
+            <span class="stockists__toggle" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
+          </summary>
+
+          <ul class="stockists__grid" role="list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign store_city = block.settings.city | strip
+                if store_city == blank
+                  assign store_city = 'stockists.other_city' | t
+                endif
+
+                assign coords = block.settings.coordinates | replace: ' ', '' | split: ','
+                assign has_coords = false
+                if coords.size == 2
+                  assign lat = coords[0] | times: 1.0
+                  assign lng = coords[1] | times: 1.0
+                  if lat != 0 and lng != 0
+                    assign has_coords = true
+                  endif
+                endif
+
+                if block.settings.directions_url != blank
+                  assign directions_url = block.settings.directions_url
+                else
+                  assign directions_query = block.settings.name | append: ', ' | append: block.settings.address | append: ', ' | append: block.settings.city | url_encode
+                  assign directions_url = 'https://www.google.com/maps/search/?api=1&query=' | append: directions_query
+                endif
+              -%}
+              {%- if store_city == city -%}
+                <li class="stockist gcard" {{ block.shopify_attributes }}>
+                  <div class="stockist__head">
+                    <div class="stockist__logo stockist__logo--{{ block.settings.logo_background }}">
+                      {%- if block.settings.logo -%}
+                        {{- block.settings.logo | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: block.settings.name, sizes: '56px' -}}
+                      {%- else -%}
+                        <span aria-hidden="true">{{ block.settings.name | strip | slice: 0 | upcase }}</span>
+                      {%- endif -%}
+                    </div>
+                    <div class="stockist__title">
+                      {%- if block.settings.category != blank -%}
+                        <p class="stockist__category">{{ block.settings.category | escape }}</p>
+                      {%- endif -%}
+                      <h3 class="stockist__name">{{ block.settings.name | escape }}</h3>
+                    </div>
+                  </div>
+                  <address class="stockist__address">
+                    {%- if block.settings.address != blank -%}{{ block.settings.address | escape }}<br>{%- endif -%}
+                    {{ block.settings.city | escape }}
+                  </address>
+                  {%- if block.settings.note != blank -%}
+                    <p class="stockist__note">{{ block.settings.note | escape }}</p>
+                  {%- endif -%}
+
+                  <div class="stockist__actions">
+                    <a class="link stockist__link" href="{{ directions_url }}" target="_blank" rel="noopener">
+                      {{- 'stockists.directions' | t -}}
+                    </a>
+                    {%- if has_coords and section.settings.show_map -%}
+                      <button type="button" class="stockist__show" data-stockist-show="{{ block.id }}">
+                        {{- 'stockists.show_on_map' | t -}}
+                      </button>
+                    {%- endif -%}
+                    {%- if block.settings.website != blank -%}
+                      <a class="stockist__show" href="{{ block.settings.website }}" target="_blank" rel="noopener">
+                        {{- 'stockists.website' | t -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="empty-state gcard reveal">
+      {%- if section.settings.empty_text != blank -%}
+        <div class="rte muted">{{ section.settings.empty_text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="btn" href="{{ section.settings.button_link | default: routes.root_url }}">
+          {{- section.settings.button_label | escape -}}
+          <span class="ar">{% render 'icon', name: 'arrow' %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</stockists-locator>
+
+{% stylesheet %}
+  .stockists {
+    display: grid;
+    gap: clamp(32px, 5vw, 56px);
+  }
+
+  /* The grid gap already spaces the heading from the map */
+  .stockists > .section-head {
+    margin-bottom: 0;
+  }
+
+  .stockists__map-wrap {
+    padding: 0;
+  }
+
+  .stockists__map {
+    height: clamp(320px, 52vw, 520px);
+    background: var(--color-panel);
+  }
+
+  /* Dark mode: invert the OpenStreetMap tiles into a dark, violet-tinted map */
+  .stockists__map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.15);
+  }
+
+  [data-theme='light'] .stockists__map .leaflet-tile-pane {
+    filter: saturate(0.4) contrast(0.95);
+  }
+
+  .stockists__map .leaflet-container,
+  .stockists__map.leaflet-container {
+    font: inherit;
+    background: var(--color-panel);
+  }
+
+  .stockists__map .leaflet-control-attribution {
+    background: rgba(var(--bg-rgb), 0.7);
+    color: var(--color-muted);
+    font-size: 0.65rem;
+  }
+
+  .stockists__map .leaflet-control-attribution a {
+    color: var(--color-accent-light);
+  }
+
+  .stockists__map .leaflet-bar a {
+    background: var(--color-panel);
+    color: var(--color-foreground);
+    border-color: var(--color-hairline);
+  }
+
+  .stockist-pin span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-accent-light);
+    border: 3px solid var(--color-strong);
+    box-shadow: 0 0 0 6px rgba(var(--color-accent-light-rgb), 0.25), 0 0 24px rgba(var(--color-accent-rgb), 0.9);
+  }
+
+  .stockists__map .leaflet-popup-content-wrapper,
+  .stockists__map .leaflet-popup-tip {
+    background: var(--color-panel);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-hairline);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  .stockists__map .leaflet-popup-content-wrapper {
+    border-radius: 14px;
+  }
+
+  .stockists__map .leaflet-popup-content {
+    margin: 14px 18px;
+    line-height: 1.5;
+  }
+
+  .stockists__map .leaflet-popup-content strong {
+    display: block;
+    color: var(--color-strong);
+    font-weight: 600;
+  }
+
+  .stockists__map .leaflet-popup-content span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .stockists__map .leaflet-popup-content a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--color-accent-light);
+  }
+
+  .stockists__map .leaflet-container a.leaflet-popup-close-button {
+    color: var(--color-muted);
+  }
+
+  .stockists__list {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .stockists__city {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .stockists__city summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .stockists__city summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .stockists__city-name {
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+    transition: color 0.25s;
+  }
+
+  .stockists__city summary:hover .stockists__city-name,
+  .stockists__city[open] .stockists__city-name {
+    color: var(--color-strong);
+  }
+
+  .stockists__city-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .stockists__toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--color-accent-light-rgb), 0.3);
+    color: var(--color-accent-light);
+    transition: transform 0.4s var(--ease), border-color 0.3s;
+  }
+
+  .stockists__toggle .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .stockists__city[open] .stockists__toggle {
+    transform: rotate(45deg);
+    border-color: var(--color-accent-light);
+  }
+
+  .stockists__city .stockists__grid {
+    padding-bottom: 24px;
+  }
+
+  .stockists__city[open] .stockists__grid {
+    animation: stockists-open 0.4s var(--ease);
+  }
+
+  @keyframes stockists-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .stockists__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stockist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+  }
+
+  .stockist__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .stockist__title {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .stockist__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 6px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .stockist__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .stockist__logo--light {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+
+  .stockist__logo--dark {
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .stockist__logo span {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-accent-light);
+  }
+
+  .stockist__logo--light span {
+    color: #623d90;
+  }
+
+  .stockists__map .stockist-popup__logo {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .stockists__map .stockist-popup__logo--dark {
+    background: var(--color-background);
+  }
+
+  .stockist__category {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+  }
+
+  .stockist__name {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-strong);
+  }
+
+  .stockist__address {
+    font-style: normal;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+
+  .stockist__note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-dim);
+  }
+
+  .stockist__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: auto;
+    padding-top: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stockist__show {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .stockist__show:hover {
+    color: var(--color-strong);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('stockists-locator')) {
+    const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+    let leafletPromise;
+
+    const loadLeaflet = () => {
+      if (window.L) return Promise.resolve(window.L);
+      if (leafletPromise) return leafletPromise;
+      leafletPromise = new Promise((resolve, reject) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = `${LEAFLET}.css`;
+        css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+        css.crossOrigin = '';
+        document.head.appendChild(css);
+
+        const script = document.createElement('script');
+        script.src = `${LEAFLET}.js`;
+        script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+        script.crossOrigin = '';
+        script.onload = () => resolve(window.L);
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      return leafletPromise;
+    };
+
+    class StockistsLocator extends HTMLElement {
+      connectedCallback() {
+        this.mapEl = this.querySelector('.stockists__map');
+        this.markers = new Map();
+        this.addEventListener('click', this.onClick);
+        // toggle doesn't bubble, so listen in the capture phase
+        this.addEventListener('toggle', this.onToggle, true);
+        if (!this.mapEl) return;
+
+        this.observer = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            this.observer.disconnect();
+            this.initMap();
+          },
+          { rootMargin: '200px' }
+        );
+        this.observer.observe(this.mapEl);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+        this.map?.remove();
+        this.map = null;
+      }
+
+      async initMap() {
+        let points = [];
+        try {
+          points = JSON.parse(this.querySelector('[data-stockists-points]').textContent);
+        } catch (error) {
+          return;
+        }
+        if (!points.length) return;
+
+        const L = await loadLeaflet().catch(() => null);
+        if (!L || !this.isConnected) return;
+
+        this.map = L.map(this.mapEl, { scrollWheelZoom: false, zoomControl: true });
+        this.map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(this.map);
+
+        const icon = L.divIcon({ className: 'stockist-pin', html: '<span></span>', iconSize: [18, 18] });
+        const directionsLabel = this.mapEl.dataset.directionsLabel;
+
+        points.forEach((point) => {
+          const popup = document.createElement('div');
+          const name = document.createElement('strong');
+          name.textContent = point.name;
+          const address = document.createElement('span');
+          address.textContent = [point.address, point.city].filter(Boolean).join(', ');
+          const link = document.createElement('a');
+          link.href = point.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = directionsLabel;
+          if (point.logo) {
+            const logo = document.createElement('img');
+            logo.src = point.logo;
+            logo.alt = '';
+            logo.className = `stockist-popup__logo stockist-popup__logo--${point.logoBg}`;
+            popup.append(logo);
+          }
+          popup.append(name, address, link);
+
+          const marker = L.marker([point.lat, point.lng], { icon, title: point.name }).addTo(this.map).bindPopup(popup);
+          marker.group = point.group;
+          this.markers.set(point.id, marker);
+        });
+
+        const bounds = L.latLngBounds(points.map((point) => [point.lat, point.lng]));
+        if (points.length === 1) {
+          this.map.setView(bounds.getCenter(), 14);
+        } else {
+          this.map.fitBounds(bounds, { padding: [48, 48], maxZoom: 14 });
+        }
+
+        // Let the map take scroll-wheel zoom only after someone interacts with it
+        this.map.once('focus click', () => this.map.scrollWheelZoom.enable());
+      }
+
+      onToggle = (event) => {
+        const city = event.target;
+        if (!city.matches?.('.stockists__city') || !city.open || !this.map) return;
+        const markers = [...this.markers.values()].filter((marker) => marker.group === city.dataset.city);
+        if (!markers.length) return;
+        if (markers.length === 1) {
+          this.map.flyTo(markers[0].getLatLng(), 14, { duration: 0.8 });
+        } else {
+          this.map.flyToBounds(window.L.latLngBounds(markers.map((marker) => marker.getLatLng())), {
+            padding: [48, 48],
+            maxZoom: 14,
+            duration: 0.8,
+          });
+        }
+      };
+
+      onClick = (event) => {
+        const button = event.target.closest('[data-stockist-show]');
+        if (!button) return;
+        const marker = this.markers.get(button.dataset.stockistShow);
+        if (!marker || !this.map) return;
+        this.mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        this.map.flyTo(marker.getLatLng(), 15, { duration: 0.8 });
+        this.map.once('moveend', () => marker.openPopup());
+      };
+    }
+
+    customElements.define('stockists-locator', StockistsLocator);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:names.stockists",
+  "tag": "section",
+  "class": "shopify-section--stockists",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "Where to buy"
+    },
+    {
+      "type": "text",
+      "id": "heading_thin",
+      "label": "t:labels.heading_thin",
+      "default": "Find us"
+    },
+    {
+      "type": "text",
+      "id": "heading_heavy",
+      "label": "t:labels.heading_heavy",
+      "default": "near you."
+    },
+    {
+      "type": "richtext",
+      "id": "lead",
+      "label": "t:labels.lead"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "checkbox",
+      "id": "page_top",
+      "label": "t:labels.page_top",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "t:labels.show_map",
+      "info": "t:info.show_map",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.empty_state"
+    },
+    {
+      "type": "richtext",
+      "id": "empty_text",
+      "label": "t:labels.text",
+      "default": "<p>No stores yet. MindBites is landing on shelves soon.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Get in touch"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stockist",
+      "name": "t:names.stockist",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:labels.name",
+          "default": "Store name"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "t:labels.logo",
+          "info": "t:info.stockist_logo"
+        },
+        {
+          "type": "select",
+          "id": "logo_background",
+          "label": "t:labels.logo_background",
+          "options": [
+            { "value": "light", "label": "t:options.logo_background.light" },
+            { "value": "dark", "label": "t:options.logo_background.dark" }
+          ],
+          "default": "light"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "t:labels.category",
+          "info": "t:info.category"
+        },
+        {
+          "type": "text",
+          "id": "address",
+          "label": "t:labels.address",
+          "default": "Street 1"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "t:labels.city",
+          "info": "t:info.city",
+          "default": "Praha"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:labels.note",
+          "info": "t:info.stockist_note"
+        },
+        {
+          "type": "text",
+          "id": "coordinates",
+          "label": "t:labels.coordinates",
+          "info": "t:info.coordinates"
+        },
+        {
+          "type": "url",
+          "id": "directions_url",
+          "label": "t:labels.directions_link",
+          "info": "t:info.directions_link"
+        },
+        {
+          "type": "url",
+          "id": "website",
+          "label": "t:labels.website"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.stockists",
+      "blocks": [
+        {
+          "type": "stockist",
+          "settings": {
+            "name": "Example store",
+            "category": "Café",
+            "address": "Street 1",
+            "city": "Praha",
+            "coordinates": "50.0870, 14.4208"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

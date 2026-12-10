@@ -68,7 +68,9 @@
     "stats": "Stats",
     "timeline": "Timeline",
     "trust_item": "Badge",
-    "trust_strip": "Trust badges"
+    "trust_strip": "Trust badges",
+    "stockists": "Stockists",
+    "stockist": "Stockist"
   },
   "info": {
     "logo": "Leave empty to use the bundled MindBites wordmark.",
@@ -79,7 +81,14 @@
     "founder_image": "Leave empty to show the initials in a hexagon.",
     "store_mode": "Pre-order mode hides add to cart, the cart and checkout, and collects emails for The Edge List instead.",
     "anchor": "Lets menus link straight to this section, e.g. our-story becomes /#our-story.",
-    "theme_toggle": "Visitors can switch the store to light mode. Their choice is remembered on their device."
+    "theme_toggle": "Visitors can switch the store to light mode. Their choice is remembered on their device.",
+    "show_map": "Only stores with map coordinates get a pin.",
+    "category": "For example Café, Gym or Shop",
+    "city": "Stores are grouped under this city, in the order you add them.",
+    "stockist_note": "Optional, for example Opening hours or where to find us in the store",
+    "coordinates": "In Google Maps, right-click the store and click the numbers at the top to copy them, then paste here (for example 50.0870, 14.4208).",
+    "directions_link": "Optional. Leave empty to search the name and address in Google Maps.",
+    "stockist_logo": "Square logos work best. Stores without a logo show their first letter."
   },
   "labels": {
     "accent": "Accent",
@@ -178,7 +187,16 @@
     "title": "Title",
     "unit": "Unit",
     "value": "Value",
-    "show_theme_toggle": "Show light/dark mode switch"
+    "show_theme_toggle": "Show light/dark mode switch",
+    "address": "Street address",
+    "category": "Store type",
+    "city": "City",
+    "coordinates": "Map coordinates",
+    "directions_link": "Directions link",
+    "website": "Website",
+    "show_map": "Show map",
+    "empty_state": "No stores yet",
+    "logo_background": "Logo background"
   },
   "options": {
     "alignment": {
@@ -245,6 +263,10 @@
     "store_mode": {
       "edge_list": "Pre-order (The Edge List)",
       "shop": "Shop (cart and checkout)"
+    },
+    "logo_background": {
+      "light": "Light",
+      "dark": "Dark"
     }
   },
   "password": {

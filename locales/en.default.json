@@ -147,5 +147,16 @@
     "badge": "Coming soon",
     "cart_title": "Pre-orders open soon",
     "cart_text": "MindBites isn't available to order yet. Join The Edge List and we'll let you know first."
+  },
+  "stockists": {
+    "directions": "Get directions",
+    "show_on_map": "Show on map",
+    "website": "Website",
+    "map_label": "Map of stores that sell MindBites",
+    "other_city": "Other",
+    "count": {
+      "one": "{{ count }} store",
+      "other": "{{ count }} stores"
+    }
   }
 }
