@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "stockists": {
+      "type": "stockists",
+      "settings": {
+        "eyebrow": "Where to buy",
+        "heading_thin": "Find us",
+        "heading_heavy": "near you.",
+        "lead": "<p>Grab a pouch in person at these cafés, gyms and shops.</p>",
+        "heading_tag": "h1",
+        "page_top": true,
+        "show_map": true,
+        "empty_text": "<p>No stores yet. MindBites is landing on shelves soon.</p>",
+        "button_label": "Get in touch",
+        "button_link": "/pages/contact"
+      },
+      "blocks": {
+        "store_1": {
+          "type": "stockist",
+          "settings": {
+            "name": "Example café",
+            "category": "Café",
+            "address": "Example street 1",
+            "city": "Praha",
+            "note": "Placeholder: replace with a real store",
+            "coordinates": "50.0810, 14.4280"
+          }
+        },
+        "store_2": {
+          "type": "stockist",
+          "settings": {
+            "name": "Example gym",
+            "category": "Gym",
+            "address": "Example street 2",
+            "city": "Praha",
+            "note": "Placeholder: replace with a real store",
+            "coordinates": "50.0755, 14.4378"
+          }
+        },
+        "store_3": {
+          "type": "stockist",
+          "settings": {
+            "name": "Example shop",
+            "category": "Shop",
+            "address": "Example street 3",
+            "city": "Brno",
+            "note": "Placeholder: replace with a real store",
+            "coordinates": "49.1951, 16.6068"
+          }
+        }
+      },
+      "block_order": ["store_1", "store_2", "store_3"]
+    },
+    "cta": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "For stores",
+        "heading_thin": "Want MindBites",
+        "heading_heavy": "on your shelf?",
+        "heading_size": "m",
+        "heading_tag": "h2",
+        "text": "<p>We're looking for cafés, gyms and shops that want to stock MindBites. Drop us a line and we'll send you the details.</p>",
+        "button_label": "Get in touch",
+        "button_link": "/pages/contact",
+        "alignment": "center",
+        "page_top": false
+      }
+    }
+  },
+  "order": ["stockists", "cta"]
+}
