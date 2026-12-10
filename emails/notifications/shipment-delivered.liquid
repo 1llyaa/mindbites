@@ -1,0 +1,301 @@
+{%- comment -%}
+  MindBites: Shipping delivered (Settings → Notifications → Customer notifications → Shipping delivered)
+  Sent when the carrier reports the shipment as delivered (needs carrier tracking). Branded rewrite of Shopify's default template,
+  same look as order-confirmation.liquid. English only for now.
+{%- endcomment -%}
+
+{%- liquid
+  assign brand_logo = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-logo.png'
+  assign fallback_product_image = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-hero.jpg'
+  assign font = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  assign c_bg = '#050407'
+  assign c_panel = '#0c0a12'
+  assign c_line = '#1f1a2b'
+  assign c_text = '#a29db0'
+  assign c_strong = '#f1eff6'
+  assign c_muted = '#8a8496'
+  assign c_accent = '#a588c9'
+
+  assign s_eyebrow = 'font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_text = 'font-family:' | append: font | append: ';font-size:15px;line-height:25px;color:' | append: c_text | append: ';'
+  assign s_h3 = 'margin:0;font-family:' | append: font | append: ';font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:' | append: c_strong | append: ';'
+  assign s_h4 = 'margin:0 0 8px;font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_small = 'font-family:' | append: font | append: ';font-size:12px;line-height:18px;color:' | append: c_muted | append: ';'
+  assign s_card = 'background-color:' | append: c_panel | append: ';border:1px solid ' | append: c_line | append: ';border-radius:16px;'
+  assign s_btn_td = 'background-color:#ece9f3;border-radius:999px;'
+  assign s_btn_a = 'display:inline-block;padding:16px 32px;font-family:' | append: font | append: ';font-size:15px;font-weight:500;color:#0b0910;text-decoration:none;border-radius:999px;'
+  assign s_link = 'color:' | append: c_accent | append: ';text-decoration:underline;'
+
+  if fulfillment.item_count == item_count
+    assign email_title = 'Your order has been delivered'
+    assign email_body = 'Your order has been delivered.'
+  elsif fulfillment.item_count > 1
+    if fulfillment_status == 'fulfilled'
+      assign email_title = 'The last items in your order have been delivered'
+      assign email_body = 'The last items in your order have been delivered.'
+    else
+      assign email_title = 'Some items in your order have been delivered'
+      assign email_body = 'Some items in your order have been delivered.'
+    endif
+  else
+    if fulfillment_status == 'fulfilled'
+      assign email_title = 'The last item in your order has been delivered'
+      assign email_body = 'The last item in your order has been delivered.'
+    else
+      assign email_title = 'One item in your order has been delivered'
+      assign email_body = 'One item in your order has been delivered.'
+    endif
+  endif
+  assign headline_thin = 'Delivered.'
+  assign headline_heavy = 'Enjoy your edge.'
+
+  assign tracking_link = blank
+  if fulfillment.tracking_url
+    assign tracking_link = fulfillment.tracking_url
+  elsif fulfillment.tracking_urls.size > 0
+    assign tracking_link = fulfillment.tracking_urls.first
+  endif
+-%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; supported-color-schemes: dark; }
+    body { margin: 0 !important; padding: 0 !important; background: #050407 !important; font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #8a8496; }
+    body table, body td, body p { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    a { color: #a588c9; }
+    @media only screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .card-pad { padding: 22px 18px !important; }
+      .headline-thin { font-size: 30px !important; line-height: 34px !important; }
+      .headline-heavy { font-size: 34px !important; line-height: 38px !important; }
+      .btn-row td.btn-cell { display: block !important; text-align: center !important; padding: 0 0 12px !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0;padding:0;background-color:{{ c_bg }};font-family:{{ font }};font-size:12px;line-height:18px;color:{{ c_muted }};">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{{ c_bg }};">
+    Order {{ order_name }} has been delivered. Enjoy your edge.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_bg }}" style="background-color:{{ c_bg }};">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+          {%- comment -%} Header: logo + order number {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:40px 40px 8px;">
+              <a href="{{ shop.url }}" style="text-decoration:none;">
+                <img src="{{ brand_logo }}" alt="{{ shop.name }}" width="150" style="display:block;width:150px;height:auto;border:0;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:26px 40px 0;{{ s_eyebrow }}">
+              Order {{ order_name }}{% if po_number %} &middot; PO #{{ po_number }}{% endif %}
+            </td>
+          </tr>
+
+          {%- comment -%} Headline {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:14px 40px 0;">
+              <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">{{ headline_thin }}</div>
+              <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">{{ headline_heavy }}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:18px 56px 0;{{ s_text }}font-size:16px;line-height:26px;">
+              {{ email_body }} Haven't received your package yet? <a href="mailto:{{ shop.email }}" style="{{ s_link }}">Let us know</a>.
+            </td>
+          </tr>
+
+          {%- comment -%} Actions {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:30px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                    {%- if order_status_url -%}
+                      <a href="{{ order_status_url }}" style="{{ s_btn_a }}">View your order&nbsp;&nbsp;&rarr;</a>
+                    {%- else -%}
+                      <a href="{{ shop.url }}" style="{{ s_btn_a }}">Visit our store&nbsp;&nbsp;&rarr;</a>
+                    {%- endif -%}
+                  </td>
+                </tr>
+              </table>
+              {%- if order_status_url and shop.url -%}
+                <p style="margin:14px 0 0;{{ s_small }}">or <a href="{{ shop.url }}" style="{{ s_link }}">visit our store</a></p>
+              {%- endif -%}
+            </td>
+          </tr>
+
+          {%- comment -%} Tracking details {%- endcomment -%}
+          {%- if fulfillment.tracking_numbers.size > 0 -%}
+            <tr>
+              <td class="pad" style="padding:36px 40px 0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                  <tr>
+                    <td class="card-pad" style="padding:24px 28px;">
+                      <h4 style="{{ s_h4 }}">{% if fulfillment.tracking_company %}{{ fulfillment.tracking_company }} &middot; {% endif %}Tracking {% if fulfillment.tracking_numbers.size == 1 %}number{% else %}numbers{% endif %}</h4>
+                      {%- for tracking_number in fulfillment.tracking_numbers -%}
+                        {%- liquid
+                          assign number_url = fulfillment.tracking_urls[forloop.index0]
+                          if number_url == blank and fulfillment.tracking_numbers.size == 1
+                            assign number_url = fulfillment.tracking_url
+                          endif
+                        -%}
+                        <p style="margin:{% if forloop.first %}0{% else %}6px{% endif %} 0 0;font-family:{{ font }};font-size:18px;line-height:26px;font-weight:600;letter-spacing:1px;color:{{ c_strong }};">
+                          {%- if number_url != blank -%}
+                            <a href="{{ number_url }}" style="color:{{ c_strong }};text-decoration:underline;text-decoration-color:{{ c_accent }};">{{ tracking_number }}</a>
+                          {%- else -%}
+                            {{ tracking_number }}
+                          {%- endif -%}
+                        </p>
+                      {%- endfor -%}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          {%- endif -%}
+
+          {%- comment -%} Items in this shipment {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:20px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                <tr>
+                  <td class="card-pad" style="padding:28px 28px 14px;">
+                    <h3 style="{{ s_h3 }}">Items in this shipment</h3>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+                      {%- for line in fulfillment.fulfillment_line_items -%}
+                        {%- unless line.line_item.nested_line_child? -%}
+                          {%- liquid
+                            assign item = line.line_item
+                            if item.presentment_title
+                              assign line_title = item.presentment_title
+                            elsif item.title
+                              assign line_title = item.title
+                            else
+                              assign line_title = item.product.title
+                            endif
+                            if line.quantity < item.quantity
+                              assign line_display = line.quantity | append: ' of ' | append: item.quantity
+                            else
+                              assign line_display = item.quantity
+                            endif
+                            if item.image
+                              assign line_img_src = item | img_url: 'compact_cropped'
+                            elsif item.product.featured_image
+                              assign line_img_src = item.product.featured_image | img_url: 'compact_cropped'
+                            else
+                              assign line_img_src = fallback_product_image
+                            endif
+                          -%}
+                          <tr>
+                            <td width="72" valign="top" style="padding:14px 14px 14px 0;border-top:1px solid {{ c_line }};">
+                              <img src="{{ line_img_src }}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:12px;background:#15111d;object-fit:cover;">
+                            </td>
+                            <td valign="top" style="padding:14px 0;border-top:1px solid {{ c_line }};{{ s_text }}">
+                              <span style="color:{{ c_strong }};font-weight:600;font-size:15px;">{{ line_title }}</span>
+                              <span style="color:{{ c_muted }};">&nbsp;&times;&nbsp;{{ line_display }}</span><br>
+                              {%- if item.variant.title != 'Default Title' -%}
+                                <span style="{{ s_small }}">{{ item.variant.title }}</span><br>
+                              {%- endif -%}
+                              {%- for child_line in item.bundle_components -%}
+                                <span style="{{ s_small }}">{{ child_line.quantity }} &times; {% if child_line.product.title %}{{ child_line.product.title }}{% else %}{{ child_line.title }}{% endif %}{% if child_line.variant.title != 'Default Title' %} &middot; {{ child_line.variant.title }}{% endif %}</span><br>
+                              {%- endfor -%}
+                              {%- for child_line in item.nested_lines -%}
+                                <span style="{{ s_small }}">+ {% if child_line.product.title %}{{ child_line.product.title }}{% else %}{{ child_line.title }}{% endif %} &times; {{ child_line.quantity }}</span><br>
+                              {%- endfor -%}
+                              {%- for group in item.groups -%}
+                                <span style="{{ s_small }}">{% if group.deliverable? %}For{% else %}Part of{% endif %}: {{ group.display_title }}</span><br>
+                              {%- endfor -%}
+                              {%- if item.selling_plan_allocation -%}
+                                <span style="{{ s_small }}">{{ item.selling_plan_allocation.selling_plan.name }}</span><br>
+                              {%- endif -%}
+                              {%- if item.refunded_quantity > 0 -%}
+                                <span style="{{ s_small }}color:#ff8fa3;">Refunded</span><br>
+                              {%- endif -%}
+                              {%- for discount_allocation in item.discount_allocations -%}
+                                {%- if discount_allocation.discount_application.target_selection != 'all' -%}
+                                  <span style="display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #3a2a55;border-radius:999px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                                    {{ discount_allocation.discount_application.title | upcase }} (-{{ discount_allocation.amount | money }})
+                                  </span><br>
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </td>
+                          </tr>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Dose reminder {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:44px 40px 0;">
+              <p style="margin:0 0 16px;{{ s_eyebrow }}">Find your dose</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  {%- assign doses = '3|6|9' | split: '|' -%}
+                  {%- assign dose_names = 'Smooth kick|Full dose|Max potential' | split: '|' -%}
+                  {%- assign dose_mg = '50 mg caffeine|100 mg caffeine|150 mg caffeine' | split: '|' -%}
+                  {%- for dose in doses -%}
+                    <td width="33%" align="center" valign="top" style="padding:0 {% if forloop.last %}0{% else %}8px{% endif %} 0 {% if forloop.first %}0{% else %}8px{% endif %};">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                        <tr>
+                          <td align="center" style="padding:18px 6px 16px;">
+                            <div style="font-family:{{ font }};font-size:32px;line-height:34px;font-weight:800;color:{{ c_strong }};">{{ dose }}</div>
+                            <div style="padding-top:6px;font-family:{{ font }};font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:{{ c_accent }};">{{ dose_names[forloop.index0] }}</div>
+                            <div style="padding-top:2px;{{ s_small }}font-size:11px;">{{ dose_mg[forloop.index0] }}</div>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  {%- endfor -%}
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;{{ s_small }}">Start low, find your dose. Max 9 gummies per day.</p>
+            </td>
+          </tr>
+
+          {%- comment -%} Footer {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:48px 40px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {{ c_line }};">
+                <tr>
+                  <td align="center" style="padding-top:24px;{{ s_small }}">
+                    Questions? Reply to this email or write to
+                    <a href="mailto:{{ shop.email }}" style="{{ s_link }}">{{ shop.email }}</a>.<!-- shopify-managed-taxes-footer -->
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:14px;font-family:{{ font }};font-size:11px;line-height:17px;color:#6f6a7c;">
+                    MindBites&trade; &middot; Gorazdova 14, 120 00 Praha, Czechia<br>
+                    Food supplement. Not a substitute for a varied diet. Do not exceed 9 gummies per day.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+  <img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" height="1" alt="" style="display:block;height:1px;border:0;">
+</body>
+</html>

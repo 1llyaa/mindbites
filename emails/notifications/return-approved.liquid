@@ -1,0 +1,437 @@
+{%- comment -%}
+  MindBites: Return request approved (Settings → Notifications → Customer notifications → Return request approved)
+  Sent when you approve a customer's return request.
+  Branded rewrite of Shopify's default template, same look as order-confirmation.liquid. English only for now.
+{%- endcomment -%}
+
+{%- liquid
+  assign brand_logo = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-logo.png'
+  assign fallback_product_image = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-hero.jpg'
+  assign font = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  assign c_bg = '#050407'
+  assign c_panel = '#0c0a12'
+  assign c_line = '#1f1a2b'
+  assign c_text = '#a29db0'
+  assign c_strong = '#f1eff6'
+  assign c_muted = '#8a8496'
+  assign c_accent = '#a588c9'
+
+  assign s_eyebrow = 'font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_text = 'font-family:' | append: font | append: ';font-size:15px;line-height:25px;color:' | append: c_text | append: ';'
+  assign s_h3 = 'margin:0;font-family:' | append: font | append: ';font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:' | append: c_strong | append: ';'
+  assign s_h4 = 'margin:0 0 8px;font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_label = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_text | append: ';'
+  assign s_value = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_strong | append: ';text-align:right;white-space:nowrap;'
+  assign s_small = 'font-family:' | append: font | append: ';font-size:12px;line-height:18px;color:' | append: c_muted | append: ';'
+  assign s_card = 'background-color:' | append: c_panel | append: ';border:1px solid ' | append: c_line | append: ';border-radius:16px;'
+  assign s_btn_td = 'background-color:#ece9f3;border-radius:999px;'
+  assign s_btn_a = 'display:inline-block;padding:16px 32px;font-family:' | append: font | append: ';font-size:15px;font-weight:500;color:#0b0910;text-decoration:none;border-radius:999px;'
+  assign s_link = 'color:' | append: c_accent | append: ';text-decoration:underline;'
+
+  assign email_title = 'Your return was approved'
+-%}
+
+{%- liquid
+  assign return_delivery_first = return.deliveries | first
+  assign public_file_url = return_delivery_first.return_label.public_file_url
+  assign has_label_attached = false
+  if public_file_url != blank and public_file_url.size > 0
+    assign has_label_attached = true
+  endif
+  assign has_tracking_number = return_delivery_first.tracking_number
+-%}
+
+{%- capture preheader -%}Your return for order {{ order.name }} was approved. Here are the next steps.{%- endcapture -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; supported-color-schemes: dark; }
+    body { margin: 0 !important; padding: 0 !important; background: #050407 !important; font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #8a8496; }
+    body table, body td, body p { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    a { color: #a588c9; }
+    .address p, .address { color: #d9d6e2; }
+    @media only screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .card-pad { padding: 22px 18px !important; }
+      .stack { display: block !important; width: 100% !important; padding: 0 0 20px !important; }
+      .headline-thin { font-size: 30px !important; line-height: 34px !important; }
+      .headline-heavy { font-size: 34px !important; line-height: 38px !important; }
+      .amount { font-size: 32px !important; line-height: 38px !important; }
+      .btn-row td.btn-cell { display: block !important; text-align: center !important; padding: 0 0 12px !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0;padding:0;background-color:{{ c_bg }};font-family:{{ font }};font-size:12px;line-height:18px;color:{{ c_muted }};">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{{ c_bg }};">
+    {{ preheader }}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_bg }}" style="background-color:{{ c_bg }};">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+          {%- comment -%} Header: logo + order number {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:40px 40px 8px;">
+              <a href="{{ shop.url }}" style="text-decoration:none;">
+                <img src="{{ brand_logo }}" alt="{{ shop.name }}" width="150" style="display:block;width:150px;height:auto;border:0;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:26px 40px 0;{{ s_eyebrow }}">
+              Order {{ order.name }}{% if po_number %} &middot; PO #{{ po_number }}{% endif %}
+            </td>
+          </tr>
+
+          {%- comment -%} Headline {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:14px 40px 0;">
+              <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">Return</div>
+              <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">approved.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:18px 56px 0;{{ s_text }}font-size:16px;line-height:26px;">
+              {%- if return_delivery_first -%}
+                {%- if has_label_attached -%}
+                  Print your return shipping label and attach it to the package with your return items.
+                {%- elsif return_delivery_first.type == 'shopify_label' and return.order_total_outstanding > 0 -%}
+                  Your return was approved and a balance is due. Pay the outstanding balance, and once you receive your return shipping label, follow the instructions to complete your return.
+                {%- else -%}
+                  We've sent you a return shipping label, or you'll receive one soon. Once it arrives, follow the instructions to complete your return.
+                {%- endif -%}
+              {%- else -%}
+                We'll send you more information to complete the return.
+              {%- endif -%}
+            </td>
+          </tr>
+
+          {%- if has_label_attached -%}
+          {%- comment -%} Actions {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:30px 40px 0;">
+              {%- capture url_primary -%}{{ public_file_url }}{%- endcapture -%}
+              {%- capture url_secondary -%}{{ return.checkout_payment_collection_url }}{%- endcapture -%}
+              {%- if url_primary != blank or url_secondary != blank -%}
+                <table role="presentation" class="btn-row" cellpadding="0" cellspacing="0" border="0" align="center">
+                  <tr>
+                    {%- if url_primary != blank -%}
+                      <td class="btn-cell" align="center" style="padding:0 6px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                          <tr>
+                            <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                              <a href="{{ url_primary }}" style="{{ s_btn_a }}">Print return label&nbsp;&nbsp;&rarr;</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    {%- endif -%}
+                    {%- if url_secondary != blank -%}
+                      <td class="btn-cell" align="center" style="padding:0 6px;">
+                        {%- if url_primary != blank -%}
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                            <tr>
+                              <td align="center" style="border:1px solid #3a3346;border-radius:999px;">
+                                <a href="{{ url_secondary }}" style="{{ s_btn_a }}color:{{ c_strong }};padding:15px 28px;">Pay now</a>
+                              </td>
+                            </tr>
+                          </table>
+                        {%- else -%}
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                            <tr>
+                              <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                                <a href="{{ url_secondary }}" style="{{ s_btn_a }}">Pay now&nbsp;&nbsp;&rarr;</a>
+                              </td>
+                            </tr>
+                          </table>
+                        {%- endif -%}
+                      </td>
+                    {%- endif -%}
+                  </tr>
+                </table>
+                <p style="margin:14px 0 0;{{ s_small }}">or <a href="{{ order.order_status_url }}" style="{{ s_link }}">view your order</a></p>
+              {%- else -%}
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                  <tr>
+                    <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                      <a href="{{ order.order_status_url }}" style="{{ s_btn_a }}">View your order&nbsp;&nbsp;&rarr;</a>
+                    </td>
+                  </tr>
+                </table>
+              {%- endif -%}
+            </td>
+          </tr>
+
+          {%- else -%}
+          {%- comment -%} Actions {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:30px 40px 0;">
+              {%- capture url_primary -%}{{ return.checkout_payment_collection_url }}{%- endcapture -%}
+              {%- capture url_secondary -%}{%- endcapture -%}
+              {%- if url_primary != blank or url_secondary != blank -%}
+                <table role="presentation" class="btn-row" cellpadding="0" cellspacing="0" border="0" align="center">
+                  <tr>
+                    {%- if url_primary != blank -%}
+                      <td class="btn-cell" align="center" style="padding:0 6px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                          <tr>
+                            <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                              <a href="{{ url_primary }}" style="{{ s_btn_a }}">Pay now&nbsp;&nbsp;&rarr;</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    {%- endif -%}
+                    {%- if url_secondary != blank -%}
+                      <td class="btn-cell" align="center" style="padding:0 6px;">
+                        {%- if url_primary != blank -%}
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                            <tr>
+                              <td align="center" style="border:1px solid #3a3346;border-radius:999px;">
+                                <a href="{{ url_secondary }}" style="{{ s_btn_a }}color:{{ c_strong }};padding:15px 28px;"></a>
+                              </td>
+                            </tr>
+                          </table>
+                        {%- else -%}
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                            <tr>
+                              <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                                <a href="{{ url_secondary }}" style="{{ s_btn_a }}">&nbsp;&nbsp;&rarr;</a>
+                              </td>
+                            </tr>
+                          </table>
+                        {%- endif -%}
+                      </td>
+                    {%- endif -%}
+                  </tr>
+                </table>
+                <p style="margin:14px 0 0;{{ s_small }}">or <a href="{{ order.order_status_url }}" style="{{ s_link }}">view your order</a></p>
+              {%- else -%}
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                  <tr>
+                    <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                      <a href="{{ order.order_status_url }}" style="{{ s_btn_a }}">View your order&nbsp;&nbsp;&rarr;</a>
+                    </td>
+                  </tr>
+                </table>
+              {%- endif -%}
+            </td>
+          </tr>
+
+          {%- endif -%}
+
+          {%- comment -%} Instructions {%- endcomment -%}
+          {%- if has_label_attached or has_tracking_number -%}
+          <tr>
+            <td class="pad" style="padding:36px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                <tr>
+                  <td class="card-pad" style="padding:24px 28px 16px;">
+                    <h3 style="{{ s_h3 }}">Instructions</h3>
+                    <ol style="margin:16px 0 0;padding:0 0 0 20px;{{ s_text }}color:#d9d6e2;">
+                        <li style="margin:0 0 8px;padding-left:4px;">Pack the items you're returning.</li>
+                        {%- if return.checkout_payment_collection_url -%}
+                        <li style="margin:0 0 8px;padding-left:4px;">Pay the outstanding balance.</li>
+                        {%- endif -%}
+                        <li style="margin:0 0 8px;padding-left:4px;">Print your return label and attach it to the package. Cover or remove any old shipping labels.</li>
+                        <li style="margin:0 0 8px;padding-left:4px;">{%- if return_delivery_first.carrier_name -%}Give the package to {{ return_delivery_first.carrier_name }}.{%- else -%}Give the package to the carrier identified on the label.{%- endif -%}</li>
+                        {%- if has_tracking_number -%}
+                        <li style="margin:0 0 8px;padding-left:4px;">Track your return to make sure we get it.</li>
+                        {%- endif -%}
+                    </ol>
+                    {%- if has_tracking_number -%}
+                      <p style="margin:8px 0 8px;{{ s_small }}">
+                        {% if return_delivery_first.carrier_name %}{{ return_delivery_first.carrier_name }} tracking number{% else %}Tracking number{% endif %}:
+                        <a href="{{ return_delivery_first.tracking_url }}" style="{{ s_link }}font-weight:600;letter-spacing:1px;">{{ return_delivery_first.tracking_number }}</a>
+                      </p>
+                    {%- endif -%}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- endif -%}
+
+          {%- comment -%} Return summary {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:40px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                <tr>
+                  <td class="card-pad" style="padding:28px 28px 24px;">
+                    {%- if return.line_items.size > 0 -%}
+                      <h3 style="{{ s_h3 }}">Items to return</h3>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+                      {%- for line_item in return.line_items -%}
+                        {%- liquid
+                          if line_item.image
+                            assign line_img_src = line_item | img_url: 'compact_cropped'
+                          elsif line_item.product.featured_image
+                            assign line_img_src = line_item.product.featured_image | img_url: 'compact_cropped'
+                          else
+                            assign line_img_src = fallback_product_image
+                          endif
+                          assign line_title = line_item.title_without_variant | default: line_item.title
+                        -%}
+                        <tr>
+                          <td width="72" valign="top" style="padding:14px 14px 14px 0;border-top:1px solid {{ c_line }};">
+                            <img src="{{ line_img_src }}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:12px;background:#15111d;object-fit:cover;">
+                          </td>
+                          <td valign="top" style="padding:14px 0;border-top:1px solid {{ c_line }};{{ s_text }}">
+                            <span style="color:{{ c_strong }};font-weight:600;font-size:15px;">{{ line_title }}</span>
+                            <span style="color:{{ c_muted }};">&nbsp;&times;&nbsp;{{ line_item.quantity }}</span><br>
+                            {%- if line_item.variant and line_item.variant.title != 'Default Title' -%}
+                              <span style="{{ s_small }}">{{ line_item.variant.title }}</span><br>
+                            {%- endif -%}
+                            {%- for group in line_item.groups -%}
+                              <span style="{{ s_small }}">{% if group.deliverable? %}For{% else %}Part of{% endif %}: {{ group.display_title }}</span><br>
+                            {%- endfor -%}
+                            {%- for discount_allocation in line_item.discount_allocations -%}
+                              {%- if discount_allocation.amount > 0 -%}
+                                <span style="display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #3a2a55;border-radius:999px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                                  {{ discount_allocation.discount_application.title | upcase }} (-{{ discount_allocation.amount | money }})
+                                </span><br>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </td>
+                          <td valign="top" align="right" style="padding:14px 0 14px 12px;border-top:1px solid {{ c_line }};{{ s_text }}white-space:nowrap;">
+                            {%- if line_item.original_line_price != line_item.final_line_price -%}
+                              <del style="{{ s_small }}">{{ line_item.original_line_price | money }}</del><br>
+                            {%- endif -%}
+                            <span style="color:{{ c_strong }};font-weight:600;">
+                              {%- if line_item.final_line_price > 0 -%}-{{ line_item.final_line_price | money }}{%- else -%}Free{%- endif -%}
+                            </span>
+                            {%- if line_item.unit_price_measurement -%}
+                              <br><span style="{{ s_small }}">{{ line_item.unit_price | unit_price_with_measurement: line_item.unit_price_measurement }}</span>
+                            {%- endif -%}
+                          </td>
+                        </tr>
+                      {%- endfor -%}
+                    </table>
+                    {%- endif -%}
+                    {%- if return.exchange_line_items.size > 0 -%}
+                      <h3 style="{{ s_h3 }}{% if return.line_items.size > 0 %}margin-top:28px;{% endif %}">Items you'll receive</h3>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+                      {%- for line_item in return.exchange_line_items -%}
+                        {%- liquid
+                          if line_item.image
+                            assign line_img_src = line_item | img_url: 'compact_cropped'
+                          elsif line_item.product.featured_image
+                            assign line_img_src = line_item.product.featured_image | img_url: 'compact_cropped'
+                          else
+                            assign line_img_src = fallback_product_image
+                          endif
+                          assign line_title = line_item.title_without_variant | default: line_item.title
+                        -%}
+                        <tr>
+                          <td width="72" valign="top" style="padding:14px 14px 14px 0;border-top:1px solid {{ c_line }};">
+                            <img src="{{ line_img_src }}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:12px;background:#15111d;object-fit:cover;">
+                          </td>
+                          <td valign="top" style="padding:14px 0;border-top:1px solid {{ c_line }};{{ s_text }}">
+                            <span style="color:{{ c_strong }};font-weight:600;font-size:15px;">{{ line_title }}</span>
+                            <span style="color:{{ c_muted }};">&nbsp;&times;&nbsp;{{ line_item.quantity }}</span><br>
+                            {%- if line_item.variant and line_item.variant.title != 'Default Title' -%}
+                              <span style="{{ s_small }}">{{ line_item.variant.title }}</span><br>
+                            {%- endif -%}
+                            {%- for group in line_item.groups -%}
+                              <span style="{{ s_small }}">{% if group.deliverable? %}For{% else %}Part of{% endif %}: {{ group.display_title }}</span><br>
+                            {%- endfor -%}
+                            {%- for discount_allocation in line_item.discount_allocations -%}
+                              {%- if discount_allocation.amount > 0 -%}
+                                <span style="display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #3a2a55;border-radius:999px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                                  {{ discount_allocation.discount_application.title | upcase }} (-{{ discount_allocation.amount | money }})
+                                </span><br>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </td>
+                          <td valign="top" align="right" style="padding:14px 0 14px 12px;border-top:1px solid {{ c_line }};{{ s_text }}white-space:nowrap;">
+                            {%- if line_item.original_line_price != line_item.final_line_price -%}
+                              <del style="{{ s_small }}">{{ line_item.original_line_price | money }}</del><br>
+                            {%- endif -%}
+                            <span style="color:{{ c_strong }};font-weight:600;">
+                              {%- if line_item.final_line_price > 0 -%}{{ line_item.final_line_price | money }}{%- else -%}Free{%- endif -%}
+                            </span>
+                            {%- if line_item.unit_price_measurement -%}
+                              <br><span style="{{ s_small }}">{{ line_item.unit_price | unit_price_with_measurement: line_item.unit_price_measurement }}</span>
+                            {%- endif -%}
+                          </td>
+                        </tr>
+                      {%- endfor -%}
+                    </table>
+                    {%- endif -%}
+                    {%- comment -%} Return totals {%- endcomment -%}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;border-top:1px solid {{ c_line }};">
+                      <tr>
+                        <td style="{{ s_label }}padding-top:12px;">Subtotal</td>
+                        <td style="{{ s_value }}padding-top:12px;">{% if return.line_items_subtotal_price < 0 %}-{{ return.line_items_subtotal_price | abs | money }}{% else %}{{ return.line_items_subtotal_price | money }}{% endif %}</td>
+                      </tr>
+                      {%- for fee in return.fees -%}
+                        <tr>
+                          <td style="{{ s_label }}">{{ fee.title }}</td>
+                          <td style="{{ s_value }}">{{ fee.subtotal | money }}</td>
+                        </tr>
+                      {%- endfor -%}
+                      {%- if return.total_tax_price -%}
+                        <tr>
+                          <td style="{{ s_label }}">Estimated taxes</td>
+                          <td style="{{ s_value }}">{% if return.total_tax_price < 0 %}-{{ return.total_tax_price | abs | money }}{% else %}{{ return.total_tax_price | money }}{% endif %}</td>
+                        </tr>
+                      {%- endif -%}
+                      {%- if return.pre_return_order_total_outstanding and return.pre_return_order_total_outstanding != 0 -%}
+                        <tr>
+                          <td style="{{ s_label }}">Outstanding balance</td>
+                          <td style="{{ s_value }}">{{ return.pre_return_order_total_outstanding | money_with_currency }}</td>
+                        </tr>
+                      {%- endif -%}
+                      <tr>
+                        <td style="padding:16px 0 0;font-family:{{ font }};font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:{{ c_strong }};">
+                          {%- if return.order_total_outstanding > 0 -%}Estimated amount to pay{%- else -%}Estimated refund{%- endif -%}
+                        </td>
+                        <td align="right" style="padding:16px 0 0;font-family:{{ font }};font-size:22px;font-weight:800;color:{{ c_strong }};white-space:nowrap;">{{ return.order_total_outstanding | abs | money_with_currency }}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Footer {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:48px 40px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {{ c_line }};">
+                <tr>
+                  <td align="center" style="padding-top:24px;{{ s_small }}">
+                    Questions? Reply to this email or write to
+                    <a href="mailto:{{ shop.email }}" style="{{ s_link }}">{{ shop.email }}</a>.<!-- shopify-managed-taxes-footer -->
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:14px;font-family:{{ font }};font-size:11px;line-height:17px;color:#6f6a7c;">
+                    MindBites&trade; &middot; Gorazdova 14, 120 00 Praha, Czechia<br>
+                    Food supplement. Not a substitute for a varied diet. Do not exceed 9 gummies per day.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+  <img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" height="1" alt="" style="display:block;height:1px;border:0;">
+</body>
+</html>

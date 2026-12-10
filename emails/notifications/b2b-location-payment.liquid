@@ -1,0 +1,145 @@
+{%- comment -%}
+  MindBites: B2B location update payment method (Settings → Notifications → Customer notifications → B2B location update payment method)
+  Sent when a B2B location needs its saved payment method updated.
+  Branded rewrite of Shopify's default template, same look as order-confirmation.liquid. English only for now.
+{%- endcomment -%}
+
+{%- liquid
+  assign brand_logo = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-logo.png'
+  assign fallback_product_image = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-hero.jpg'
+  assign font = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  assign c_bg = '#050407'
+  assign c_panel = '#0c0a12'
+  assign c_line = '#1f1a2b'
+  assign c_text = '#a29db0'
+  assign c_strong = '#f1eff6'
+  assign c_muted = '#8a8496'
+  assign c_accent = '#a588c9'
+
+  assign s_eyebrow = 'font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_text = 'font-family:' | append: font | append: ';font-size:15px;line-height:25px;color:' | append: c_text | append: ';'
+  assign s_h3 = 'margin:0;font-family:' | append: font | append: ';font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:' | append: c_strong | append: ';'
+  assign s_h4 = 'margin:0 0 8px;font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_label = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_text | append: ';'
+  assign s_value = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_strong | append: ';text-align:right;white-space:nowrap;'
+  assign s_small = 'font-family:' | append: font | append: ';font-size:12px;line-height:18px;color:' | append: c_muted | append: ';'
+  assign s_card = 'background-color:' | append: c_panel | append: ';border:1px solid ' | append: c_line | append: ';border-radius:16px;'
+  assign s_btn_td = 'background-color:#ece9f3;border-radius:999px;'
+  assign s_btn_a = 'display:inline-block;padding:16px 32px;font-family:' | append: font | append: ';font-size:15px;font-weight:500;color:#0b0910;text-decoration:none;border-radius:999px;'
+  assign s_link = 'color:' | append: c_accent | append: ';text-decoration:underline;'
+
+  assign email_title = 'Payment method'
+-%}
+
+{%- capture email_title -%}Update your payment method for {{ shop.name }}'s {{ location_name }} location{%- endcapture -%}
+
+{%- capture preheader -%}Update the payment method for your {{ location_name }} location.{%- endcapture -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; supported-color-schemes: dark; }
+    body { margin: 0 !important; padding: 0 !important; background: #050407 !important; font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #8a8496; }
+    body table, body td, body p { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    a { color: #a588c9; }
+    .address p, .address { color: #d9d6e2; }
+    @media only screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .card-pad { padding: 22px 18px !important; }
+      .stack { display: block !important; width: 100% !important; padding: 0 0 20px !important; }
+      .headline-thin { font-size: 30px !important; line-height: 34px !important; }
+      .headline-heavy { font-size: 34px !important; line-height: 38px !important; }
+      .amount { font-size: 32px !important; line-height: 38px !important; }
+      .btn-row td.btn-cell { display: block !important; text-align: center !important; padding: 0 0 12px !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0;padding:0;background-color:{{ c_bg }};font-family:{{ font }};font-size:12px;line-height:18px;color:{{ c_muted }};">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{{ c_bg }};">
+    {{ preheader }}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_bg }}" style="background-color:{{ c_bg }};">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+          {%- comment -%} Header: logo + order number {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:40px 40px 8px;">
+              <a href="{{ shop.url }}" style="text-decoration:none;">
+                <img src="{{ brand_logo }}" alt="{{ shop.name }}" width="150" style="display:block;width:150px;height:auto;border:0;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:26px 40px 0;{{ s_eyebrow }}">
+              {{ location_name }} &middot; Payment method
+            </td>
+          </tr>
+
+          {%- comment -%} Headline {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:14px 40px 0;">
+              <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">Update your</div>
+              <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">payment method.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:18px 56px 0;{{ s_text }}font-size:16px;line-height:26px;">
+              {%- if display_name != blank -%}
+                <span style="color:{{ c_strong }};">Hi {{ display_name }},</span><br>
+              {%- endif -%}
+              You're getting this because you asked to update the payment method for {{ shop.name }}'s <span style="color:{{ c_strong }};">{{ location_name }}</span> location, or because there was a problem processing a payment. Contact your bank to make sure your payment information is correct, or update your payment method.
+            </td>
+          </tr>
+
+          {%- comment -%} Actions {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:30px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td align="center" bgcolor="#ece9f3" style="{{ s_btn_td }}">
+                    <a href="{{ email_confirmation_url }}" style="{{ s_btn_a }}">Update payment information&nbsp;&nbsp;&rarr;</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Footer {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:48px 40px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {{ c_line }};">
+                <tr>
+                  <td align="center" style="padding-top:24px;{{ s_small }}">
+                    Questions? Reply to this email or write to
+                    <a href="mailto:{{ shop.email }}" style="{{ s_link }}">{{ shop.email }}</a>.<!-- shopify-managed-taxes-footer -->
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:14px;font-family:{{ font }};font-size:11px;line-height:17px;color:#6f6a7c;">
+                    MindBites&trade; &middot; Gorazdova 14, 120 00 Praha, Czechia<br>
+                    Food supplement. Not a substitute for a varied diet. Do not exceed 9 gummies per day.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+  <img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" height="1" alt="" style="display:block;height:1px;border:0;">
+</body>
+</html>

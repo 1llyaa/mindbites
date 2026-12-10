@@ -1,0 +1,463 @@
+{%- comment -%}
+  MindBites: Order refund (Settings → Notifications → Customer notifications → Order refund)
+  Sent when you refund an order (full, partial, or an amount only) and choose to notify the customer.
+  Branded rewrite of Shopify's default template, same look as order-confirmation.liquid. English only for now.
+{%- endcomment -%}
+
+{%- liquid
+  assign brand_logo = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-logo.png'
+  assign fallback_product_image = 'https://cdn.shopify.com/s/files/1/0951/3861/1548/files/email-hero.jpg'
+  assign font = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  assign c_bg = '#050407'
+  assign c_panel = '#0c0a12'
+  assign c_line = '#1f1a2b'
+  assign c_text = '#a29db0'
+  assign c_strong = '#f1eff6'
+  assign c_muted = '#8a8496'
+  assign c_accent = '#a588c9'
+
+  assign s_eyebrow = 'font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_text = 'font-family:' | append: font | append: ';font-size:15px;line-height:25px;color:' | append: c_text | append: ';'
+  assign s_h3 = 'margin:0;font-family:' | append: font | append: ';font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:' | append: c_strong | append: ';'
+  assign s_h4 = 'margin:0 0 8px;font-family:' | append: font | append: ';font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:' | append: c_accent | append: ';'
+  assign s_label = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_text | append: ';'
+  assign s_value = 'padding:5px 0;font-family:' | append: font | append: ';font-size:14px;line-height:20px;color:' | append: c_strong | append: ';text-align:right;white-space:nowrap;'
+  assign s_small = 'font-family:' | append: font | append: ';font-size:12px;line-height:18px;color:' | append: c_muted | append: ';'
+  assign s_card = 'background-color:' | append: c_panel | append: ';border:1px solid ' | append: c_line | append: ';border-radius:16px;'
+  assign s_btn_td = 'background-color:#ece9f3;border-radius:999px;'
+  assign s_btn_a = 'display:inline-block;padding:16px 32px;font-family:' | append: font | append: ';font-size:15px;font-weight:500;color:#0b0910;text-decoration:none;border-radius:999px;'
+  assign s_link = 'color:' | append: c_accent | append: ';text-decoration:underline;'
+
+  assign email_title = 'You have received a refund'
+-%}
+
+{%- liquid
+  if refund_line_items.size == item_count
+    assign refund_kind = 'full'
+  elsif refund_line_items.size == 0
+    assign refund_kind = 'amount'
+  else
+    assign refund_kind = 'partial'
+  endif
+  if line_items_including_zero_quantity == empty
+    assign summary_lines = subtotal_line_items
+  else
+    assign summary_lines = line_items_including_zero_quantity
+  endif
+-%}
+
+{%- capture preheader -%}{{ amount | money_with_currency }} is on its way back to you.{%- endcapture -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; supported-color-schemes: dark; }
+    body { margin: 0 !important; padding: 0 !important; background: #050407 !important; font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #8a8496; }
+    body table, body td, body p { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    a { color: #a588c9; }
+    .address p, .address { color: #d9d6e2; }
+    @media only screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .card-pad { padding: 22px 18px !important; }
+      .stack { display: block !important; width: 100% !important; padding: 0 0 20px !important; }
+      .headline-thin { font-size: 30px !important; line-height: 34px !important; }
+      .headline-heavy { font-size: 34px !important; line-height: 38px !important; }
+      .amount { font-size: 32px !important; line-height: 38px !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0;padding:0;background-color:{{ c_bg }};font-family:{{ font }};font-size:12px;line-height:18px;color:{{ c_muted }};">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{{ c_bg }};">
+    {{ preheader }}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_bg }}" style="background-color:{{ c_bg }};">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+          {%- comment -%} Header: logo + order number {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:40px 40px 8px;">
+              <a href="{{ shop.url }}" style="text-decoration:none;">
+                <img src="{{ brand_logo }}" alt="{{ shop.name }}" width="150" style="display:block;width:150px;height:auto;border:0;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" align="center" style="padding:26px 40px 0;{{ s_eyebrow }}">
+              Order {{ order_name }}{% if po_number %} &middot; PO #{{ po_number }}{% endif %}
+            </td>
+          </tr>
+
+          {%- comment -%} Headline {%- endcomment -%}
+          <tr>
+            <td class="pad" align="center" style="padding:14px 40px 0;">
+              {%- case refund_kind -%}
+                {%- when 'full' -%}
+                <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">Your order</div>
+                <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">was refunded.</div>
+                {%- when 'partial' -%}
+                <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">Some items</div>
+                <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">were refunded.</div>
+                {%- else -%}
+                <div class="headline-thin" style="font-family:{{ font }};font-size:38px;line-height:42px;font-weight:300;letter-spacing:-0.5px;text-transform:uppercase;color:{{ c_strong }};">You've got</div>
+                <div class="headline-heavy" style="font-family:{{ font }};font-size:42px;line-height:46px;font-weight:900;letter-spacing:-1px;text-transform:uppercase;color:{{ c_strong }};">a refund.</div>
+              {%- endcase -%}
+            </td>
+          </tr>
+          {%- comment -%} Amount card {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:32px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                <tr>
+                  <td class="card-pad" align="center" style="padding:30px 28px 28px;">
+                    <p style="margin:0;{{ s_h4 }}">Total refunded</p>
+                    <p class="amount" style="margin:6px 0 0;white-space:nowrap;font-family:{{ font }};font-size:44px;line-height:50px;font-weight:900;letter-spacing:-1px;color:{{ c_strong }};">{{ amount | money_with_currency }}</p>
+                    <p style="margin:10px 0 0;{{ s_small }}">It may take up to 10 days for the refund to appear in your account.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Order summary {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:20px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ c_panel }}" style="{{ s_card }}">
+                <tr>
+                  <td class="card-pad" style="padding:28px 28px 24px;">
+                    <h3 style="{{ s_h3 }}">Order summary</h3>
+
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+                      {%- for line in summary_lines -%}
+                        {%- unless line.nested_line_child? -%}
+                          {%- liquid
+                            if line.presentment_title
+                              assign line_title = line.presentment_title
+                            elsif line.title
+                              assign line_title = line.title
+                            else
+                              assign line_title = line.product.title
+                            endif
+                            if line.image
+                              assign line_img_src = line | img_url: 'compact_cropped'
+                            elsif line.product.featured_image
+                              assign line_img_src = line.product.featured_image | img_url: 'compact_cropped'
+                            else
+                              assign line_img_src = fallback_product_image
+                            endif
+                          -%}
+                          <tr>
+                            <td width="72" valign="top" style="padding:14px 14px 14px 0;border-top:1px solid {{ c_line }};">
+                              <img src="{{ line_img_src }}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:12px;background:#15111d;object-fit:cover;">
+                            </td>
+                            <td valign="top" style="padding:14px 0;border-top:1px solid {{ c_line }};{{ s_text }}">
+                              <span style="color:{{ c_strong }};font-weight:600;font-size:15px;">{{ line_title }}</span>
+                              <span style="color:{{ c_muted }};">&nbsp;&times;&nbsp;{{ line.quantity }}</span><br>
+                              {%- if line.variant.title != 'Default Title' -%}
+                                <span style="{{ s_small }}">{{ line.variant.title }}</span><br>
+                              {%- endif -%}
+                              {%- if line.bundle_parent? and line.selling_plan_allocation -%}
+                                <span style="{{ s_small }}">{{ line.selling_plan_allocation.selling_plan.name }}</span><br>
+                              {%- endif -%}
+                              {%- for child_line in line.bundle_components -%}
+                                <span style="{{ s_small }}">{{ child_line.quantity }} &times; {% if child_line.product.title %}{{ child_line.product.title }}{% else %}{{ child_line.title }}{% endif %}{% if child_line.variant.title != 'Default Title' %} &middot; {{ child_line.variant.title }}{% endif %}</span><br>
+                              {%- endfor -%}
+                              {%- for child_line in line.nested_lines -%}
+                                <span style="{{ s_small }}">+ {% if child_line.product.title %}{{ child_line.product.title }}{% else %}{{ child_line.title }}{% endif %} &times; {{ child_line.quantity }}</span><br>
+                              {%- endfor -%}
+                              {%- for group in line.groups -%}
+                                <span style="{{ s_small }}">{% if group.deliverable? %}For{% else %}Part of{% endif %}: {{ group.display_title }}</span><br>
+                              {%- endfor -%}
+                              {%- if line.selling_plan_allocation -%}
+                                {%- unless line.bundle_parent? -%}
+                                  <span style="{{ s_small }}">{{ line.selling_plan_allocation.selling_plan.name }}</span><br>
+                                {%- endunless -%}
+                              {%- endif -%}
+                              {%- if line.gift_card and line.properties['__shopify_send_gift_card_to_recipient'] -%}
+                                {%- for property in line.properties -%}
+                                  {%- assign property_first_char = property.first | slice: 0 -%}
+                                  {%- if property.last != blank and property_first_char != '_' -%}
+                                    <span style="{{ s_small }}">{{ property.first }}: {{ property.last }}</span><br>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              {%- endif -%}
+                              {%- if line.aggregated_update -%}
+                                <span style="{{ s_small }}color:{{ c_accent }};">{{ line.aggregated_update }}</span><br>
+                              {%- elsif line.refunded_quantity > 0 -%}
+                                <span style="{{ s_small }}color:{{ c_accent }};">Refunded</span><br>
+                              {%- endif -%}
+                              {%- for discount_allocation in line.discount_allocations -%}
+                                {%- if discount_allocation.discount_application.target_selection != 'all' -%}
+                                  <span style="display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #3a2a55;border-radius:999px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                                    {{ discount_allocation.discount_application.title | upcase }} (-{{ discount_allocation.amount | money }})
+                                  </span><br>
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </td>
+                            <td valign="top" align="right" style="padding:14px 0 14px 12px;border-top:1px solid {{ c_line }};{{ s_text }}white-space:nowrap;">
+                              {%- if line.original_line_price != line.final_line_price -%}
+                                <del style="{{ s_small }}">{{ line.original_line_price | money }}</del><br>
+                              {%- endif -%}
+                              <span style="color:{{ c_strong }};font-weight:600;">
+                                {%- if line.final_line_price > 0 or line.quantity == 0 -%}{{ line.final_line_price | money }}{%- else -%}Free{%- endif -%}
+                              </span>
+                              {%- if line.unit_price_measurement -%}
+                                <br><span style="{{ s_small }}">{{ line.unit_price | unit_price_with_measurement: line.unit_price_measurement }}</span>
+                              {%- endif -%}
+                            </td>
+                          </tr>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </table>
+
+                    {%- comment -%} Subtotals {%- endcomment -%}
+                    {%- liquid
+                      assign order_discount_count = 0
+                      assign total_order_discount_amount = 0
+                      assign has_shipping_discount = false
+                      for discount_application in discount_applications
+                        if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item'
+                          assign order_discount_count = order_discount_count | plus: 1
+                          assign total_order_discount_amount = total_order_discount_amount | plus: discount_application.total_allocated_amount
+                        endif
+                        if discount_application.target_type == 'shipping_line'
+                          assign has_shipping_discount = true
+                          assign shipping_discount = discount_application.title
+                          assign shipping_amount = discount_application.total_allocated_amount
+                          assign discounted_shipping_price = shipping_price | minus: shipping_amount
+                        endif
+                      endfor
+                    -%}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;border-top:1px solid {{ c_line }};">
+                      <tr><td colspan="2" style="height:10px;line-height:10px;font-size:1px;">&nbsp;</td></tr>
+                      <tr>
+                        <td style="{{ s_label }}">Subtotal</td>
+                        <td style="{{ s_value }}">{{ subtotal_price | plus: total_order_discount_amount | money }}</td>
+                      </tr>
+
+                      {%- if order_discount_count > 0 -%}
+                        <tr>
+                          <td style="{{ s_label }}">{% if order_discount_count == 1 %}Order discount{% else %}Order discounts{% endif %}</td>
+                          <td style="{{ s_value }}color:{{ c_accent }};">-{{ total_order_discount_amount | money }}</td>
+                        </tr>
+                        {%- for discount_application in discount_applications -%}
+                          {%- if discount_application.target_selection == 'all' and discount_application.target_type != 'shipping_line' -%}
+                            <tr>
+                              <td colspan="2" style="padding:0 0 5px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                                {{ discount_application.title | upcase }} (-{{ discount_application.total_allocated_amount | money }})
+                              </td>
+                            </tr>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+
+                      {%- if delivery_method == 'pick-up' -%}
+                        <tr>
+                          <td style="{{ s_label }}">Pickup</td>
+                          <td style="{{ s_value }}">{% if shipping_price == 0 %}Free{% else %}{{ shipping_price | money }}{% endif %}</td>
+                        </tr>
+                      {%- else -%}
+                        <tr>
+                          <td style="{{ s_label }}">Shipping</td>
+                          <td style="{{ s_value }}">
+                            {%- if has_shipping_discount -%}
+                              {%- if discounted_shipping_price > 0 -%}
+                                {{ discounted_shipping_price | money }}
+                              {%- else -%}
+                                <del style="{{ s_small }}">{{ shipping_price | money }}</del>&nbsp;Free
+                              {%- endif -%}
+                            {%- else -%}
+                              {%- if shipping_price == 0 -%}Free{%- else -%}{{ shipping_price | money }}{%- endif -%}
+                            {%- endif -%}
+                          </td>
+                        </tr>
+                        {%- if has_shipping_discount -%}
+                          <tr>
+                            <td colspan="2" style="padding:0 0 5px;{{ s_small }}color:{{ c_accent }};letter-spacing:1px;">
+                              {{ shipping_discount | upcase }} (-{{ shipping_amount | money }})
+                            </td>
+                          </tr>
+                        {%- endif -%}
+                      {%- endif -%}
+
+                      {%- for fee in fees -%}
+                        <tr>
+                          <td style="{{ s_label }}">{{ fee.title }}</td>
+                          <td style="{{ s_value }}">{{ fee.subtotal | money }}</td>
+                        </tr>
+                      {%- endfor -%}
+
+                      {%- if total_duties -%}
+                        <tr>
+                          <td style="{{ s_label }}">Duties</td>
+                          <td style="{{ s_value }}">{{ total_duties | money }}</td>
+                        </tr>
+                      {%- endif -%}
+
+                      <tr>
+                        <td style="{{ s_label }}">Taxes</td>
+                        <td style="{{ s_value }}">{{ tax_price | money }}</td>
+                      </tr>
+
+                      {%- if total_tip and total_tip > 0 -%}
+                        <tr>
+                          <td style="{{ s_label }}">Tip</td>
+                          <td style="{{ s_value }}">{{ total_tip | money }}</td>
+                        </tr>
+                      {%- endif -%}
+                    </table>
+
+                    {%- comment -%} Totals and payments {%- endcomment -%}
+                    {%- liquid
+                      assign transaction_size = 0
+                      assign transaction_amount = 0
+                      assign authorized_amount = 0
+                      assign has_refunds = false
+                      for transaction in transactions
+                        if transaction.kind == 'sale' or transaction.kind == 'capture'
+                          if transaction.status == 'success'
+                            assign transaction_size = transaction_size | plus: 1
+                            assign transaction_amount = transaction_amount | plus: transaction.amount
+                          endif
+                        elsif transaction.kind == 'authorization'
+                          if transaction.status == 'success'
+                            assign authorized_amount = authorized_amount | plus: transaction.amount
+                          endif
+                        elsif transaction.kind == 'refund' or transaction.kind == 'change'
+                          if transaction.status == 'success' or transaction.status == 'pending'
+                            assign transaction_size = transaction_size | plus: 1
+                            assign transaction_amount = transaction_amount | minus: transaction.amount
+                            assign has_refunds = true
+                          endif
+                        endif
+                      endfor
+                    -%}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;border-top:1px solid {{ c_line }};">
+                      <tr>
+                        <td style="padding:16px 0 0;font-family:{{ font }};font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:{{ c_strong }};">Total</td>
+                        <td align="right" style="padding:16px 0 0;font-family:{{ font }};font-size:22px;font-weight:800;color:{{ c_strong }};white-space:nowrap;">{{ total_price | money_with_currency }}</td>
+                      </tr>
+                      {%- if total_discounts > 0 -%}
+                        <tr>
+                          <td></td>
+                          <td align="right" style="padding:4px 0 0;{{ s_small }}color:{{ c_accent }};">You saved {{ total_discounts | money }}</td>
+                        </tr>
+                      {%- endif -%}
+
+                      {%- if payment_terms and payment_terms.automatic_capture_at_fulfillment == false -%}
+                        {%- liquid
+                          assign next_payment = payment_terms.next_payment
+                          assign due_at_date = next_payment.due_at | date: '%b %d, %Y'
+                          assign next_amount_due = total_price | minus: transaction_amount | minus: total_waived_amount | at_least: 0
+                          if next_payment
+                            assign next_amount_due = next_payment.amount_due
+                          elsif total_outstanding > 0
+                            assign next_amount_due = total_outstanding
+                          endif
+                        -%}
+                        <tr>
+                          <td style="{{ s_label }}padding-top:12px;">Total paid today</td>
+                          <td style="{{ s_value }}padding-top:12px;">{{ transaction_amount | money_with_currency }}</td>
+                        </tr>
+                        <tr>
+                          <td style="{{ s_label }}">
+                            {%- case payment_terms.type -%}
+                              {%- when 'receipt' -%}Total due on receipt
+                              {%- when 'fulfillment' -%}Total due on fulfillment
+                              {%- else -%}Total due {{ due_at_date }}
+                            {%- endcase -%}
+                          </td>
+                          <td style="{{ s_value }}">{{ next_amount_due | money_with_currency }}</td>
+                        </tr>
+                      {%- elsif transaction_amount != total_price and payment_terms == nil -%}
+                        {%- unless transaction_amount == 0 and authorized_amount > 0 and has_refunds == false -%}
+                          <tr>
+                            <td style="{{ s_label }}padding-top:12px;">Total paid today</td>
+                            <td style="{{ s_value }}padding-top:12px;">{{ transaction_amount | money_with_currency }}</td>
+                          </tr>
+                        {%- endunless -%}
+                      {%- endif -%}
+
+                      {%- if total_waived_amount > 0 -%}
+                        <tr>
+                          <td style="{{ s_label }}">Waived</td>
+                          <td style="{{ s_value }}">{{ total_waived_amount | money_with_currency }}</td>
+                        </tr>
+                      {%- endif -%}
+                    </table>
+
+                    {%- unless payment_terms -%}
+                      {%- if transaction_size > 1 or transaction_amount < total_price -%}
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;border-top:1px solid {{ c_line }};">
+                          <tr><td colspan="2" style="height:8px;line-height:8px;font-size:1px;">&nbsp;</td></tr>
+                          {%- for transaction in transactions -%}
+                            {%- if transaction.status == 'success' and transaction.kind == 'capture' or transaction.kind == 'sale' -%}
+                              <tr>
+                                <td style="{{ s_label }}">
+                                  {%- if transaction.payment_details.gift_card_last_four_digits -%}
+                                    Gift card (ending with {{ transaction.payment_details.gift_card_last_four_digits }})
+                                  {%- elsif transaction.payment_details.type == 'shop_pay_balance' or transaction.payment_details.local_payment? -%}
+                                    {{ transaction.payment_details.payment_method_display_name | default: transaction.payment_details.payment_method_name }}
+                                  {%- elsif transaction.payment_details.credit_card_company -%}
+                                    {{ transaction.payment_details.credit_card_company }} (ending in {{ transaction.payment_details.credit_card_last_four_digits }})
+                                  {%- else -%}
+                                    {{ transaction.gateway_display_name }}
+                                  {%- endif -%}
+                                </td>
+                                <td style="{{ s_value }}">{{ transaction.amount | money }}</td>
+                              </tr>
+                            {%- endif -%}
+                            {%- if transaction.kind == 'refund' and transaction.gateway != 'shop_offer' -%}
+                              <tr>
+                                <td style="{{ s_label }}">Refund{% unless transaction.manually_recorded_refund? %}<br><span style="{{ s_small }}">{{ transaction.gateway_display_name | replace: '_', ' ' | capitalize }}</span>{% if transaction.gateway == 'shopify_store_credit' %}&nbsp;&nbsp;<a href="{{ routes.account_profile_url }}" style="{{ s_small }}{{ s_link }}">View</a>{% endif %}{% endunless %}</td>
+                                <td style="{{ s_value }}">{{ transaction.amount | times: -1 | money }}</td>
+                              </tr>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </table>
+                      {%- endif -%}
+                    {%- endunless -%}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Footer {%- endcomment -%}
+          <tr>
+            <td class="pad" style="padding:48px 40px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {{ c_line }};">
+                <tr>
+                  <td align="center" style="padding-top:24px;{{ s_small }}">
+                    Questions? Reply to this email or write to
+                    <a href="mailto:{{ shop.email }}" style="{{ s_link }}">{{ shop.email }}</a>.<!-- shopify-managed-taxes-footer -->
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:14px;font-family:{{ font }};font-size:11px;line-height:17px;color:#6f6a7c;">
+                    MindBites&trade; &middot; Gorazdova 14, 120 00 Praha, Czechia<br>
+                    Food supplement. Not a substitute for a varied diet. Do not exceed 9 gummies per day.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+  <img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" height="1" alt="" style="display:block;height:1px;border:0;">
+</body>
+</html>
