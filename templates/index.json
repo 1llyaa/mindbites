@@ -11,6 +11,26 @@
   "sections": {
     "hero": {
       "type": "hero",
+      "blocks": {
+        "fact_count": {
+          "type": "_fact",
+          "settings": {
+            "text": "<b>33</b> gummies per pouch"
+          },
+          "blocks": {}
+        },
+        "fact_eu": {
+          "type": "_fact",
+          "settings": {
+            "text": "Made in the <b>EU</b>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "fact_count",
+        "fact_eu"
+      ],
       "settings": {
         "heading_thin": "Supplementation meets",
         "heading_heavy": "snacking.",
@@ -20,34 +40,13 @@
         "product": "mindbites",
         "show_price": true,
         "button_label": "Join The Edge List",
+        "button_link": "#shop",
         "secondary_label": "How it works",
-        "secondary_link": "#effects",
-        "button_link": "#shop"
-      },
-      "blocks": {
-        "fact_count": {
-          "type": "_fact",
-          "settings": {
-            "text": "<b>33</b> gummies per pouch"
-          }
-        },
-        "fact_eu": {
-          "type": "_fact",
-          "settings": {
-            "text": "Made in the <b>EU</b>"
-          }
-        }
-      },
-      "block_order": [
-        "fact_count",
-        "fact_eu"
-      ]
+        "secondary_link": "#effects"
+      }
     },
     "effects": {
       "type": "effects",
-      "settings": {
-        "flush_top": true
-      },
       "blocks": {
         "boost": {
           "type": "_effect",
@@ -55,7 +54,8 @@
             "icon": "boost",
             "title": "Boost",
             "text": "Energy that kicks in, without the jitters."
-          }
+          },
+          "blocks": {}
         },
         "sustain": {
           "type": "_effect",
@@ -63,7 +63,8 @@
             "icon": "sustain",
             "title": "Sustain",
             "text": "Steady focus that lasts. No crash."
-          }
+          },
+          "blocks": {}
         },
         "focus": {
           "type": "_effect",
@@ -71,25 +72,25 @@
             "icon": "focus",
             "title": "Focus",
             "text": "Clear head, full concentration."
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "boost",
         "sustain",
         "focus"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading_thin": "",
+        "heading_heavy": "",
+        "lead": "",
+        "flush_top": true
+      }
     },
     "dosage": {
       "type": "dosage",
-      "settings": {
-        "eyebrow": "Same great taste. Different intensity.",
-        "heading_thin": "Choose",
-        "heading_heavy": "your edge.",
-        "lead": "<p>One pouch holds 33 gummies, each with a precise microdose. You set the intensity, from a gentle lift to the full dose.</p>",
-        "note_left": "16.67 mg caffeine per gummy",
-        "note_right": "One product · three intensities"
-      },
       "blocks": {
         "dose_3": {
           "type": "_dose",
@@ -101,7 +102,8 @@
             "amount": 50,
             "unit": "mg",
             "level": 33
-          }
+          },
+          "blocks": {}
         },
         "dose_6": {
           "type": "_dose",
@@ -113,7 +115,8 @@
             "amount": 100,
             "unit": "mg",
             "level": 67
-          }
+          },
+          "blocks": {}
         },
         "dose_9": {
           "type": "_dose",
@@ -125,25 +128,26 @@
             "amount": 150,
             "unit": "mg",
             "level": 100
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "dose_3",
         "dose_6",
         "dose_9"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Same great taste. Different intensity.",
+        "heading_thin": "Choose",
+        "heading_heavy": "your edge.",
+        "lead": "<p>One pouch holds 33 gummies, each with a precise microdose. You set the intensity, from a gentle lift to the full dose.</p>",
+        "note_left": "16.67 mg caffeine per gummy",
+        "note_right": "One product · three intensities"
+      }
     },
     "ingredients": {
       "type": "ingredients",
-      "settings": {
-        "eyebrow": "The formula",
-        "heading_thin": "Six active",
-        "heading_heavy": "ingredients.",
-        "lead": "<p>Six carefully chosen actives. One considered formula. Every gummy carries a precisely measured amount.</p>",
-        "note": "Amounts per 6 gummies (full dose).",
-        "show_image": true
-      },
       "blocks": {
         "caffeine": {
           "type": "_ingredient",
@@ -154,7 +158,8 @@
             "benefit": "Energy and alertness",
             "amount": "100",
             "unit": "mg"
-          }
+          },
+          "blocks": {}
         },
         "theanine": {
           "type": "_ingredient",
@@ -165,7 +170,8 @@
             "benefit": "Calm focus",
             "amount": "80",
             "unit": "mg"
-          }
+          },
+          "blocks": {}
         },
         "tyrosine": {
           "type": "_ingredient",
@@ -176,7 +182,8 @@
             "benefit": "Mental performance",
             "amount": "333",
             "unit": "mg"
-          }
+          },
+          "blocks": {}
         },
         "citicoline": {
           "type": "_ingredient",
@@ -187,7 +194,8 @@
             "benefit": "Cognitive support",
             "amount": "150",
             "unit": "mg"
-          }
+          },
+          "blocks": {}
         },
         "b6": {
           "type": "_ingredient",
@@ -198,7 +206,8 @@
             "benefit": "Nervous system support",
             "amount": "8.4",
             "unit": "mg"
-          }
+          },
+          "blocks": {}
         },
         "b12": {
           "type": "_ingredient",
@@ -209,7 +218,8 @@
             "benefit": "Energy metabolism",
             "amount": "15",
             "unit": "µg"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -219,53 +229,66 @@
         "citicoline",
         "b6",
         "b12"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The formula",
+        "heading_thin": "Six active",
+        "heading_heavy": "ingredients.",
+        "lead": "<p>Six carefully chosen actives. One considered formula. Every gummy carries a precisely measured amount.</p>",
+        "note": "Amounts per 6 gummies (full dose).",
+        "show_image": true
+      }
     },
     "trust": {
       "type": "trust-strip",
-      "settings": {},
       "blocks": {
         "dose": {
           "type": "_trust-item",
           "settings": {
             "badge": "µ",
             "label": "Microdosed formula"
-          }
+          },
+          "blocks": {}
         },
         "gmp": {
           "type": "_trust-item",
           "settings": {
             "badge": "GMP",
             "label": "GMP made"
-          }
+          },
+          "blocks": {}
         },
         "haccp": {
           "type": "_trust-item",
           "settings": {
             "badge": "HACCP",
             "label": "HACCP certified"
-          }
+          },
+          "blocks": {}
         },
         "eu": {
           "type": "_trust-item",
           "settings": {
             "badge": "EU",
             "label": "Made in EU"
-          }
+          },
+          "blocks": {}
         },
         "actives": {
           "type": "_trust-item",
           "settings": {
             "badge": "6",
             "label": "6 active ingredients"
-          }
+          },
+          "blocks": {}
         },
         "lab": {
           "type": "_trust-item",
           "settings": {
             "badge": "LAB",
             "label": "Lab tested"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -275,78 +298,27 @@
         "eu",
         "actives",
         "lab"
-      ]
+      ],
+      "settings": {
+        "heading": ""
+      }
     },
     "shop": {
       "type": "featured-product",
       "settings": {
-        "product": "mindbites",
+        "product": "mindbites-test-do-not-buy",
         "eyebrow": "Pre-orders open soon",
         "heading_thin": "Taste",
         "heading_heavy": "the edge.",
         "show_description": true,
         "show_dynamic_checkout": true,
+        "bundle_quantity": 3,
+        "bundle_discount": 10,
+        "show_subscription": true,
+        "default_option": "single",
         "perk_1": "",
         "perk_2": "Lab-tested, GMP-certified production",
         "perk_3": "Made in the EU"
-      }
-    },
-    "faq": {
-      "type": "faq",
-      "settings": {
-        "eyebrow": "Questions",
-        "heading_thin": "Good to",
-        "heading_heavy": "know.",
-        "lead": "<p>Everything about dosage, caffeine and orders. Still curious? <a href=\"/pages/faq\">Read the full FAQ</a>.</p>",
-        "heading_tag": "h2",
-        "page_top": false
-      },
-      "blocks": {
-        "q_dose": {
-          "type": "_faq-item",
-          "settings": {
-            "question": "How many gummies should I take?",
-            "answer": "<p>Start with 3 gummies (50 mg caffeine) and see how you feel. 6 gummies is the full dose (100 mg). Never take more than 9 gummies in a day.</p>"
-          }
-        },
-        "q_caffeine": {
-          "type": "_faq-item",
-          "settings": {
-            "question": "How much caffeine is in one gummy?",
-            "answer": "<p>Each gummy contains 16.67 mg of caffeine, roughly a fifth of an espresso. That makes it easy to dial the dose up or down.</p>"
-          }
-        },
-        "q_when": {
-          "type": "_faq-item",
-          "settings": {
-            "question": "When will I feel it?",
-            "answer": "<p>Most people notice the lift within 20–40 minutes. L-theanine smooths it out, so you get steady focus instead of a spike and a crash.</p>"
-          }
-        },
-        "q_who": {
-          "type": "_faq-item",
-          "settings": {
-            "question": "Who shouldn't take MindBites?",
-            "answer": "<p>MindBites isn't for children, people under 18, or anyone pregnant or breastfeeding. If you're sensitive to caffeine or take medication, talk to your doctor first.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q_dose",
-        "q_caffeine",
-        "q_when",
-        "q_who"
-      ]
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "eyebrow": "The Edge List",
-        "heading_thin": "Taste",
-        "heading_heavy": "the edge.",
-        "text": "<p>Pre-orders open soon. Join The Edge List to be first in line, with early access and a launch-day perk.</p>",
-        "button_label": "Subscribe",
-        "fine_print": "One email when pre-orders open. No spam."
       }
     },
     "our_story": {
@@ -363,11 +335,6 @@
     },
     "lab_stats": {
       "type": "stats",
-      "settings": {
-        "eyebrow": "Built in the lab",
-        "heading_thin": "Every claim",
-        "heading_heavy": "starts in the lab."
-      },
       "blocks": {
         "iterations": {
           "type": "_stat",
@@ -375,7 +342,8 @@
             "value": "47",
             "label": "Formula iterations",
             "text": "Before we locked the recipe."
-          }
+          },
+          "blocks": {}
         },
         "months": {
           "type": "_stat",
@@ -383,7 +351,8 @@
             "value": "18",
             "label": "Months in R&D",
             "text": "From first sketch to first pouch."
-          }
+          },
+          "blocks": {}
         },
         "tests": {
           "type": "_stat",
@@ -391,7 +360,8 @@
             "value": "300+",
             "label": "Lab analyses",
             "text": "Potency, stability and purity checks."
-          }
+          },
+          "blocks": {}
         },
         "batches": {
           "type": "_stat",
@@ -399,7 +369,8 @@
             "value": "100%",
             "label": "Batches tested",
             "text": "Every batch, before it ships."
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -407,7 +378,76 @@
         "months",
         "tests",
         "batches"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Built in the lab",
+        "heading_thin": "Every claim",
+        "heading_heavy": "starts in the lab.",
+        "lead": "",
+        "note": ""
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q_dose": {
+          "type": "_faq-item",
+          "settings": {
+            "question": "How many gummies should I take?",
+            "answer": "<p>Start with 3 gummies (50 mg caffeine) and see how you feel. 6 gummies is the full dose (100 mg). Never take more than 9 gummies in a day.</p>"
+          },
+          "blocks": {}
+        },
+        "q_caffeine": {
+          "type": "_faq-item",
+          "settings": {
+            "question": "How much caffeine is in one gummy?",
+            "answer": "<p>Each gummy contains 16.67 mg of caffeine, roughly a fifth of an espresso. That makes it easy to dial the dose up or down.</p>"
+          },
+          "blocks": {}
+        },
+        "q_when": {
+          "type": "_faq-item",
+          "settings": {
+            "question": "When will I feel it?",
+            "answer": "<p>Most people notice the lift within 20–40 minutes. L-theanine smooths it out, so you get steady focus instead of a spike and a crash.</p>"
+          },
+          "blocks": {}
+        },
+        "q_who": {
+          "type": "_faq-item",
+          "settings": {
+            "question": "Who shouldn't take MindBites?",
+            "answer": "<p>MindBites isn't for children, people under 18, or anyone pregnant or breastfeeding. If you're sensitive to caffeine or take medication, talk to your doctor first.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "q_dose",
+        "q_caffeine",
+        "q_when",
+        "q_who"
+      ],
+      "settings": {
+        "eyebrow": "Questions",
+        "heading_thin": "Good to",
+        "heading_heavy": "know.",
+        "lead": "<p>Everything about dosage, caffeine and orders. Still curious? <a href=\"/pages/faq\">Read the full FAQ</a>.</p>",
+        "heading_tag": "h2",
+        "page_top": false
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "The Edge List",
+        "heading_thin": "Taste",
+        "heading_heavy": "the edge.",
+        "text": "<p>Pre-orders open soon. Join The Edge List to be first in line, with early access and a launch-day perk.</p>",
+        "button_label": "Subscribe",
+        "fine_print": "One email when pre-orders open. No spam."
+      }
     }
   },
   "order": [
