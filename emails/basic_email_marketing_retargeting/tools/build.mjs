@@ -1,7 +1,7 @@
-// Compiles emails/welcome.mjml and fills in image URLs.
-//   emails/welcome.html       -> production: Shopify Files CDN URLs from emails/images/urls.json
-//   emails/tools/preview.html -> local preview: relative paths to emails/images/
-// Usage: node emails/tools/build.mjs
+// Compiles emails/basic_email_marketing_retargeting/welcome.mjml and fills in image URLs.
+//   emails/basic_email_marketing_retargeting/welcome.html       -> production: Shopify Files CDN URLs from emails/basic_email_marketing_retargeting/images/urls.json
+//   emails/basic_email_marketing_retargeting/tools/preview.html -> local preview: relative paths to emails/basic_email_marketing_retargeting/images/
+// Usage: node emails/basic_email_marketing_retargeting/tools/build.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const compiled = execFileSync('npx', ['--yes', 'mjml@4.15.3', join(root, 'welcome.mjml'), '-s', '--config.validationLevel=strict'], {
   encoding: 'utf8',
-});
+})
+  // mjml -s prefixes "<!-- FILE: /absolute/path -->"; drop it so local paths never reach the email.
+  .replace(/^<!-- FILE: .*? -->\n/, '');
 
 const fill = (html, urlFor) => html.replace(/%%([\w.-]+)%%/g, (_, file) => urlFor(file));
 

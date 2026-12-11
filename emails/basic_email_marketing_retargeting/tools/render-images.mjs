@@ -1,5 +1,5 @@
-// Renders every [data-out] element of images.html to emails/images/ at 2x.
-// Usage: node emails/tools/render-images.mjs   (needs Google Chrome installed)
+// Renders every [data-out] element of images.html to emails/basic_email_marketing_retargeting/images/ at 2x.
+// Usage: node emails/basic_email_marketing_retargeting/tools/render-images.mjs   (needs Google Chrome installed)
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
