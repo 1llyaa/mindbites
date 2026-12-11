@@ -1,0 +1,439 @@
+{% doc %}
+  Renders the purchase option cards inside the product form: one pouch, a
+  multi-pouch bundle and a subscription. Picking a card sets the hidden
+  `quantity` and `selling_plan` inputs (handled by the `product-form` element).
+
+  The bundle price is display only. Create a matching automatic discount in
+  Shopify (amount off products, minimum quantity = bundle quantity) so the
+  cart charges the same price. The subscription card shows only when the
+  product has selling plans, e.g. from the Shopify Subscriptions app.
+
+  Must be rendered inside the product `form`; meant for products without
+  variants.
+
+  @param {object} product - The product to sell
+  @param {object} variant - The selected variant
+  @param {number} [bundle_quantity] - Pouches in the bundle; below 2 hides the bundle card
+  @param {number} [bundle_discount] - Bundle discount in percent, display only
+  @param {boolean} [show_subscription] - Show the subscription card when the product has selling plans
+  @param {string} [default_option] - Preselected card: single, bundle or subscription
+
+  @example
+  {% render 'purchase-options', product: product, variant: current_variant, bundle_quantity: 3, bundle_discount: 10, show_subscription: true, default_option: 'bundle' %}
+{% enddoc %}
+
+{%- liquid
+  assign bundle_qty = bundle_quantity | default: 0 | times: 1
+  assign discount = bundle_discount | default: 0 | times: 1 | at_least: 0 | at_most: 90
+
+  assign show_single = true
+  assign show_bundle = false
+  if bundle_qty > 1
+    assign show_bundle = true
+  endif
+
+  assign show_plan = false
+  if show_subscription and product.selling_plan_groups.size > 0
+    assign show_plan = true
+  endif
+  if product.requires_selling_plan
+    assign show_single = false
+    assign show_bundle = false
+  endif
+
+  assign selected = default_option | default: 'single'
+  if selected == 'bundle' and show_bundle == false
+    assign selected = 'single'
+  endif
+  if selected == 'subscription' and show_plan == false
+    assign selected = 'single'
+  endif
+  if show_single == false
+    assign selected = 'subscription'
+  endif
+
+  assign selected_qty = 1
+  if selected == 'bundle'
+    assign selected_qty = bundle_qty
+  endif
+
+  # Prices are in cents; integer math rounds down like Shopify's percentage discounts
+  assign bundle_full = variant.price | times: bundle_qty
+  assign keep_percent = 100 | minus: discount
+  assign bundle_price = bundle_full | times: keep_percent | divided_by: 100
+  assign bundle_unit = bundle_price | divided_by: bundle_qty
+  assign bundle_unit_money = bundle_unit | money
+
+  if show_plan
+    assign plan_count = 0
+    for group in product.selling_plan_groups
+      assign plan_count = plan_count | plus: group.selling_plans.size
+    endfor
+    assign first_plan = product.selling_plan_groups.first.selling_plans.first
+    for allocation in variant.selling_plan_allocations
+      if allocation.selling_plan.id == first_plan.id
+        assign first_allocation = allocation
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<fieldset class="offers" data-offers>
+  <legend class="field__label">{{ 'products.offers.legend' | t }}</legend>
+
+  <input type="hidden" name="quantity" value="{{ selected_qty }}" data-offer-quantity>
+  {%- if show_plan -%}
+    <input
+      type="hidden"
+      name="selling_plan"
+      value="{{ first_plan.id }}"
+      data-offer-plan
+      {% unless selected == 'subscription' %}
+        disabled
+      {% endunless %}
+    >
+  {%- endif -%}
+
+  {%- if show_single -%}
+    <div class="offer">
+      <label class="offer__main">
+        <input
+          type="radio"
+          name="purchase_option"
+          value="single"
+          data-quantity="1"
+          {% if selected == 'single' %}
+            checked
+          {% endif %}
+        >
+        <span class="offer__radio" aria-hidden="true"></span>
+        <span class="offer__body">
+          <span class="offer__title">{{ 'products.offers.single_title' | t }}</span>
+          <span class="offer__note">{{ 'products.offers.single_note' | t }}</span>
+        </span>
+        <span class="offer__price">
+          <span class="offer__now">{{ variant.price | money }}</span>
+        </span>
+      </label>
+    </div>
+  {%- endif -%}
+
+  {%- if show_bundle -%}
+    <div class="offer">
+      <label class="offer__main">
+        <input
+          type="radio"
+          name="purchase_option"
+          value="bundle"
+          data-quantity="{{ bundle_qty }}"
+          {% if selected == 'bundle' %}
+            checked
+          {% endif %}
+        >
+        <span class="offer__radio" aria-hidden="true"></span>
+        <span class="offer__body">
+          <span class="offer__title">
+            {{- 'products.offers.bundle_title' | t: count: bundle_qty -}}
+            {%- if discount > 0 %}
+              <span class="offer__badge">{{ 'products.offers.save' | t: percent: discount }}</span>
+            {%- endif -%}
+          </span>
+          <span class="offer__note">{{ 'products.offers.per_pouch' | t: price: bundle_unit_money }}</span>
+        </span>
+        <span class="offer__price">
+          <span class="offer__now">{{ bundle_price | money }}</span>
+          {%- if bundle_price < bundle_full -%}
+            <s class="offer__was">{{ bundle_full | money }}</s>
+          {%- endif -%}
+        </span>
+      </label>
+    </div>
+  {%- endif -%}
+
+  {%- if show_plan -%}
+    {%- liquid
+      assign plan_price = variant.price
+      assign plan_compare = variant.price
+      if first_allocation
+        assign plan_price = first_allocation.price
+        assign plan_compare = first_allocation.compare_at_price | default: variant.price
+      endif
+      assign plan_save = 0
+      if plan_compare > plan_price
+        assign plan_save = plan_compare | minus: plan_price | times: 100 | divided_by: plan_compare
+      endif
+    -%}
+    <div class="offer offer--plan">
+      <label class="offer__main">
+        <input
+          type="radio"
+          name="purchase_option"
+          value="subscription"
+          data-quantity="1"
+          {% if selected == 'subscription' %}
+            checked
+          {% endif %}
+        >
+        <span class="offer__radio" aria-hidden="true"></span>
+        <span class="offer__body">
+          <span class="offer__title">
+            {{- 'products.offers.subscription_title' | t -}}
+            <span class="offer__badge" data-plan-save {% if plan_save < 1 %}hidden{% endif %}>
+              {{- 'products.offers.save' | t: percent: plan_save -}}
+            </span>
+          </span>
+          <span class="offer__note">
+            {%- if plan_count == 1 -%}
+              {{ first_plan.name | escape }} ·
+            {% endif -%}
+            {{- 'products.offers.subscription_note' | t -}}
+          </span>
+        </span>
+        <span class="offer__price">
+          <span class="offer__now" data-plan-price>{{ plan_price | money }}</span>
+          <s class="offer__was" data-plan-compare {% unless plan_compare > plan_price %}hidden{% endunless %}>
+            {{- plan_compare | money -}}
+          </s>
+        </span>
+      </label>
+
+      {%- if plan_count > 1 -%}
+        <div class="offer__extra">
+          <label class="offer__select-label" for="SellingPlan-{{ product.id }}">
+            {{- 'products.offers.delivery' | t -}}
+          </label>
+          <div class="offer__select">
+            <select id="SellingPlan-{{ product.id }}" data-offer-plan-select>
+              {%- for group in product.selling_plan_groups -%}
+                {%- for plan in group.selling_plans -%}
+                  {%- liquid
+                    assign option_price = variant.price
+                    assign option_compare = variant.price
+                    for allocation in variant.selling_plan_allocations
+                      if allocation.selling_plan.id == plan.id
+                        assign option_price = allocation.price
+                        assign option_compare = allocation.compare_at_price | default: variant.price
+                        break
+                      endif
+                    endfor
+                    assign option_save = 0
+                    if option_compare > option_price
+                      assign option_save = option_compare | minus: option_price | times: 100 | divided_by: option_compare
+                    endif
+                  -%}
+                  <option
+                    value="{{ plan.id }}"
+                    data-price="{{ option_price | money | escape }}"
+                    data-compare="{% if option_compare > option_price %}{{ option_compare | money | escape }}{% endif %}"
+                    data-save="{% if option_save > 0 %}{{ 'products.offers.save' | t: percent: option_save | escape }}{% endif %}"
+                    {% if plan.id == first_plan.id %}
+                      selected
+                    {% endif %}
+                  >
+                    {{- plan.name | escape -}}
+                  </option>
+                {%- endfor -%}
+              {%- endfor -%}
+            </select>
+            {%- render 'icon', name: 'chevron' -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</fieldset>
+
+{% stylesheet %}
+  .offers {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .offers .field__label {
+    margin-bottom: 2px;
+  }
+
+  .offer {
+    border-radius: 16px;
+    border: 1px solid rgba(var(--ink-rgb), 0.14);
+    background: rgba(var(--ink-rgb), 0.03);
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+
+  .offer:hover {
+    border-color: rgba(var(--ink-rgb), 0.28);
+  }
+
+  .offer:has(input:checked) {
+    border-color: var(--color-accent-light);
+    background: rgba(var(--color-accent-rgb), 0.18);
+  }
+
+  .offer:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent-light);
+    outline-offset: 3px;
+  }
+
+  .offer__main {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+  }
+
+  .offer__main input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .offer__radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(var(--ink-rgb), 0.35);
+    display: grid;
+    place-items: center;
+    transition: border-color 0.25s;
+  }
+
+  .offer__radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent-light);
+    transform: scale(0);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .offer__main input:checked ~ .offer__radio {
+    border-color: var(--color-accent-light);
+  }
+
+  .offer__main input:checked ~ .offer__radio::after {
+    transform: scale(1);
+  }
+
+  .offer__body {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .offer__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--color-strong);
+    font-weight: 500;
+  }
+
+  .offer__note {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .offer__badge {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+    border: 1px solid rgba(var(--color-accent-light-rgb), 0.35);
+    border-radius: 999px;
+    padding: 0.3em calc(0.75em - 0.14em) 0.3em 0.75em;
+    line-height: 1.4;
+  }
+
+  .offer__badge[hidden] {
+    display: none;
+  }
+
+  .offer__price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .offer__now {
+    color: var(--color-strong);
+    font-weight: 500;
+  }
+
+  .offer__was {
+    color: var(--color-dim);
+    font-size: 0.8rem;
+  }
+
+  .offer__was[hidden] {
+    display: none;
+  }
+
+  .offer__extra {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px 16px 50px;
+  }
+
+  .offer__select-label {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .offer__select {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .offer__select select {
+    appearance: none;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 36px 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--ink-rgb), 0.16);
+    background: rgba(var(--bg-rgb), 0.6);
+    color: var(--color-strong);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .offer__select .icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 420px) {
+    .offer__main {
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .offer__extra {
+      padding: 0 14px 14px;
+      flex-wrap: wrap;
+    }
+  }
+{% endstylesheet %}

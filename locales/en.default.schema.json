@@ -88,7 +88,10 @@
     "stockist_note": "Optional, for example Opening hours or where to find us in the store",
     "coordinates": "In Google Maps, right-click the store and click the numbers at the top to copy them, then paste here (for example 50.0870, 14.4208).",
     "directions_link": "Optional. Leave empty to search the name and address in Google Maps.",
-    "stockist_logo": "Square logos work best. Stores without a logo show their first letter."
+    "stockist_logo": "Square logos work best. Stores without a logo show their first letter.",
+    "bundle_quantity": "Set to 0 to hide the bundle. Purchase options show only on products without variants.",
+    "bundle_discount": "Display only. Create a matching automatic discount in Shopify (amount off products, minimum quantity = pouches in bundle) so checkout charges this price.",
+    "show_subscription": "Shows when the product has a subscription plan, e.g. from the Shopify Subscriptions app."
   },
   "labels": {
     "accent": "Accent",
@@ -196,7 +199,12 @@
     "website": "Website",
     "show_map": "Show map",
     "empty_state": "No stores yet",
-    "logo_background": "Logo background"
+    "logo_background": "Logo background",
+    "purchase_options": "Purchase options",
+    "bundle_quantity": "Pouches in bundle",
+    "bundle_discount": "Bundle discount",
+    "show_subscription": "Show subscription",
+    "default_option": "Preselected option"
   },
   "options": {
     "alignment": {
@@ -267,6 +275,11 @@
     "logo_background": {
       "light": "Light",
       "dark": "Dark"
+    },
+    "default_option": {
+      "single": "1 pouch",
+      "bundle": "Bundle",
+      "subscription": "Subscription"
     }
   },
   "password": {

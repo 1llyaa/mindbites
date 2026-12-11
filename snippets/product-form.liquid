@@ -1,12 +1,18 @@
 {% doc %}
   Renders the add-to-cart form: variant pills (when the product has variants),
   quantity stepper, add-to-cart button and optional dynamic checkout buttons.
+  Products without variants can show purchase option cards (one pouch, bundle,
+  subscription) instead of the quantity stepper, see the `purchase-options` snippet.
   Enhanced by the `product-form` element for Ajax add to cart and variant switching.
 
   @param {object} product - The product to sell
   @param {string} id - Unique id for the form, usually the section id
   @param {boolean} [show_dynamic_checkout] - Show accelerated checkout buttons
   @param {boolean} [update_url] - Update ?variant= in the URL when the variant changes
+  @param {number} [bundle_quantity] - Pouches in the bundle card; below 2 hides it
+  @param {number} [bundle_discount] - Bundle discount in percent, display only
+  @param {boolean} [show_subscription] - Show the subscription card when the product has selling plans
+  @param {string} [default_option] - Preselected card: single, bundle or subscription
 
   @example
   {% render 'product-form', product: product, id: section.id, show_dynamic_checkout: true, update_url: true %}
@@ -15,6 +21,17 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign form_id = 'product-form-' | append: id
+
+  assign show_offers = false
+  if product.has_only_default_variant
+    assign offer_bundle = bundle_quantity | default: 0 | times: 1
+    if offer_bundle > 1
+      assign show_offers = true
+    endif
+    if show_subscription and product.selling_plan_groups.size > 0
+      assign show_offers = true
+    endif
+  endif
 -%}
 
 <product-form class="product-form" data-update-url="{{ update_url | default: false }}">
@@ -56,23 +73,36 @@
       </fieldset>
     {%- endif -%}
 
+    {%- if show_offers -%}
+      {%- render 'purchase-options',
+        product: product,
+        variant: current_variant,
+        bundle_quantity: bundle_quantity,
+        bundle_discount: bundle_discount,
+        show_subscription: show_subscription,
+        default_option: default_option
+      -%}
+    {%- endif -%}
+
     <div class="product-form__buy">
-      <quantity-input class="qty">
-        <button type="button" data-step="-1" aria-label="{{ 'products.decrease_quantity' | t }}">
-          {%- render 'icon', name: 'minus' -%}
-        </button>
-        <input
-          type="number"
-          name="quantity"
-          value="1"
-          min="1"
-          inputmode="numeric"
-          aria-label="{{ 'products.quantity' | t }}"
-        >
-        <button type="button" data-step="1" aria-label="{{ 'products.increase_quantity' | t }}">
-          {%- render 'icon', name: 'plus' -%}
-        </button>
-      </quantity-input>
+      {%- unless show_offers -%}
+        <quantity-input class="qty">
+          <button type="button" data-step="-1" aria-label="{{ 'products.decrease_quantity' | t }}">
+            {%- render 'icon', name: 'minus' -%}
+          </button>
+          <input
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            inputmode="numeric"
+            aria-label="{{ 'products.quantity' | t }}"
+          >
+          <button type="button" data-step="1" aria-label="{{ 'products.increase_quantity' | t }}">
+            {%- render 'icon', name: 'plus' -%}
+          </button>
+        </quantity-input>
+      {%- endunless -%}
 
       <button
         class="btn product-form__submit"

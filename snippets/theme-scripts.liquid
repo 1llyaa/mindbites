@@ -169,7 +169,41 @@
         this.form.addEventListener('submit', (event) => this.onSubmit(event));
         this.form.addEventListener('change', (event) => {
           if (event.target.name === 'id') this.onVariantChange(event.target);
+          if (event.target.name === 'purchase_option') this.onOfferChange(event.target);
+          if (event.target.matches('[data-offer-plan-select]')) this.onPlanChange(event.target);
         });
+      }
+
+      /* Purchase option cards: set quantity and selling plan for the chosen card */
+      onOfferChange(radio) {
+        const quantity = this.form.querySelector('[data-offer-quantity]');
+        const plan = this.form.querySelector('[data-offer-plan]');
+        if (quantity) quantity.value = radio.dataset.quantity || 1;
+        if (plan) plan.disabled = radio.value !== 'subscription';
+      }
+
+      onPlanChange(select) {
+        const option = select.selectedOptions[0];
+        const card = select.closest('.offer');
+        const plan = this.form.querySelector('[data-offer-plan]');
+        if (plan) plan.value = select.value;
+        const price = card.querySelector('[data-plan-price]');
+        const compare = card.querySelector('[data-plan-compare]');
+        const save = card.querySelector('[data-plan-save]');
+        if (price) price.innerHTML = option.dataset.price;
+        if (compare) {
+          compare.innerHTML = option.dataset.compare || '';
+          compare.hidden = !option.dataset.compare;
+        }
+        if (save) {
+          save.textContent = option.dataset.save || '';
+          save.hidden = !option.dataset.save;
+        }
+        const radio = card.querySelector('input[name="purchase_option"]');
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          this.onOfferChange(radio);
+        }
       }
 
       onVariantChange(input) {

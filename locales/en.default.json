@@ -130,7 +130,18 @@
     "quantity_for": "Quantity for {{ title }}",
     "decrease_quantity": "Decrease quantity",
     "increase_quantity": "Increase quantity",
-    "show_image": "Show image {{ index }}"
+    "show_image": "Show image {{ index }}",
+    "offers": {
+      "legend": "Choose your pack",
+      "single_title": "1 pouch",
+      "single_note": "One-time purchase",
+      "bundle_title": "{{ count }} pouches",
+      "per_pouch": "{{ price }} per pouch",
+      "subscription_title": "Subscribe & save",
+      "subscription_note": "Skip or cancel anytime",
+      "delivery": "Delivery",
+      "save": "Save {{ percent }}%"
+    }
   },
   "search": {
     "title": "Search",

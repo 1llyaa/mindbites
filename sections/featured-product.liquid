@@ -17,6 +17,10 @@
         title_tag: 'h3',
         show_description: section.settings.show_description,
         show_dynamic_checkout: section.settings.show_dynamic_checkout,
+        bundle_quantity: section.settings.bundle_quantity,
+        bundle_discount: section.settings.bundle_discount,
+        show_subscription: section.settings.show_subscription,
+        default_option: section.settings.default_option,
         perk_1: section.settings.perk_1,
         perk_2: section.settings.perk_2,
         perk_3: section.settings.perk_3
@@ -102,6 +106,49 @@
       "id": "show_dynamic_checkout",
       "label": "t:labels.show_dynamic_checkout",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.purchase_options"
+    },
+    {
+      "type": "range",
+      "id": "bundle_quantity",
+      "label": "t:labels.bundle_quantity",
+      "info": "t:info.bundle_quantity",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "bundle_discount",
+      "label": "t:labels.bundle_discount",
+      "info": "t:info.bundle_discount",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subscription",
+      "label": "t:labels.show_subscription",
+      "info": "t:info.show_subscription",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "default_option",
+      "label": "t:labels.default_option",
+      "options": [
+        { "value": "single", "label": "t:options.default_option.single" },
+        { "value": "bundle", "label": "t:options.default_option.bundle" },
+        { "value": "subscription", "label": "t:options.default_option.subscription" }
+      ],
+      "default": "single"
     },
     {
       "type": "header",

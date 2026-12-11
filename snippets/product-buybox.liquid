@@ -9,6 +9,10 @@
   @param {boolean} [show_description] - Show the product description
   @param {boolean} [show_dynamic_checkout] - Show accelerated checkout buttons
   @param {boolean} [update_url] - Update ?variant= in the URL on variant change
+  @param {number} [bundle_quantity] - Pouches in the bundle card; below 2 hides it
+  @param {number} [bundle_discount] - Bundle discount in percent, display only
+  @param {boolean} [show_subscription] - Show the subscription card when the product has selling plans
+  @param {string} [default_option] - Preselected purchase option: single, bundle or subscription
   @param {string} [perk_1] - First perk line, shown with a truck icon
   @param {string} [perk_2] - Second perk line, shown with a shield icon
   @param {string} [perk_3] - Third perk line, shown with a leaf icon
@@ -41,7 +45,11 @@
       product: product,
       id: id,
       show_dynamic_checkout: show_dynamic_checkout,
-      update_url: update_url
+      update_url: update_url,
+      bundle_quantity: bundle_quantity,
+      bundle_discount: bundle_discount,
+      show_subscription: show_subscription,
+      default_option: default_option
     -%}
   {%- endif -%}
 
