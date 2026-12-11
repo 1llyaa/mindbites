@@ -5,8 +5,9 @@
 
   The bundle price is display only. Create a matching automatic discount in
   Shopify (amount off products, minimum quantity = bundle quantity) so the
-  cart charges the same price. The subscription card shows only when the
-  product has selling plans, e.g. from the Shopify Subscriptions app.
+  cart charges the same price. The subscription card needs selling plans,
+  e.g. from the Shopify Subscriptions app; until the product has one, a
+  disabled "coming soon" placeholder card is shown instead.
 
   Must be rendered inside the product `form`; meant for products without
   variants.
@@ -15,7 +16,7 @@
   @param {object} variant - The selected variant
   @param {number} [bundle_quantity] - Pouches in the bundle; below 2 hides the bundle card
   @param {number} [bundle_discount] - Bundle discount in percent, display only
-  @param {boolean} [show_subscription] - Show the subscription card when the product has selling plans
+  @param {boolean} [show_subscription] - Show the subscription card; a disabled "coming soon" card while the product has no selling plans
   @param {string} [default_option] - Preselected card: single, bundle or subscription
 
   @example
@@ -35,6 +36,10 @@
   assign show_plan = false
   if show_subscription and product.selling_plan_groups.size > 0
     assign show_plan = true
+  endif
+  assign show_plan_placeholder = false
+  if show_subscription and show_plan == false
+    assign show_plan_placeholder = true
   endif
   if product.requires_selling_plan
     assign show_single = false
@@ -242,6 +247,22 @@
       {%- endif -%}
     </div>
   {%- endif -%}
+
+  {%- if show_plan_placeholder -%}
+    <div class="offer offer--soon">
+      <label class="offer__main">
+        <input type="radio" name="purchase_option" value="subscription" disabled>
+        <span class="offer__radio" aria-hidden="true"></span>
+        <span class="offer__body">
+          <span class="offer__title">
+            {{- 'products.offers.subscription_title' | t -}}
+            <span class="offer__badge">{{ 'products.offers.coming_soon' | t }}</span>
+          </span>
+          <span class="offer__note">{{ 'products.offers.subscription_soon_note' | t }}</span>
+        </span>
+      </label>
+    </div>
+  {%- endif -%}
 </fieldset>
 
 {% stylesheet %}
@@ -277,6 +298,25 @@
   .offer:has(input:focus-visible) {
     outline: 2px solid var(--color-accent-light);
     outline-offset: 3px;
+  }
+
+  .offer--soon {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .offer--soon:hover {
+    border-color: rgba(var(--ink-rgb), 0.14);
+  }
+
+  .offer--soon .offer__main {
+    cursor: default;
+  }
+
+  .offer--soon .offer__radio,
+  .offer--soon .offer__title,
+  .offer--soon .offer__note {
+    opacity: 0.6;
   }
 
   .offer__main {

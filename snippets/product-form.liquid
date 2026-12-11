@@ -11,7 +11,7 @@
   @param {boolean} [update_url] - Update ?variant= in the URL when the variant changes
   @param {number} [bundle_quantity] - Pouches in the bundle card; below 2 hides it
   @param {number} [bundle_discount] - Bundle discount in percent, display only
-  @param {boolean} [show_subscription] - Show the subscription card when the product has selling plans
+  @param {boolean} [show_subscription] - Show the subscription card; a disabled "coming soon" card while the product has no selling plans
   @param {string} [default_option] - Preselected card: single, bundle or subscription
 
   @example
@@ -28,7 +28,7 @@
     if offer_bundle > 1
       assign show_offers = true
     endif
-    if show_subscription and product.selling_plan_groups.size > 0
+    if show_subscription
       assign show_offers = true
     endif
   endif

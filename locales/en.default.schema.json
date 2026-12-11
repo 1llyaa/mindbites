@@ -91,7 +91,7 @@
     "stockist_logo": "Square logos work best. Stores without a logo show their first letter.",
     "bundle_quantity": "Set to 0 to hide the bundle. Purchase options show only on products without variants.",
     "bundle_discount": "Display only. Create a matching automatic discount in Shopify (amount off products, minimum quantity = pouches in bundle) so checkout charges this price.",
-    "show_subscription": "Shows when the product has a subscription plan, e.g. from the Shopify Subscriptions app."
+    "show_subscription": "Needs a subscription plan on the product, e.g. from the Shopify Subscriptions app. Until then a disabled \"coming soon\" card is shown."
   },
   "labels": {
     "accent": "Accent",

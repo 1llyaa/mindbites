@@ -140,7 +140,9 @@
       "subscription_title": "Subscribe & save",
       "subscription_note": "Skip or cancel anytime",
       "delivery": "Delivery",
-      "save": "Save {{ percent }}%"
+      "save": "Save {{ percent }}%",
+      "coming_soon": "Coming soon",
+      "subscription_soon_note": "Regular delivery at a lower price"
     }
   },
   "search": {
