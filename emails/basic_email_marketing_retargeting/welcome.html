@@ -1,4 +1,3 @@
-<!-- FILE: /Users/user/Workspace/mindbites/emails/welcome.mjml -->
 <!doctype html>
 <html lang="und" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 
@@ -59,9 +58,9 @@
     </style>
     <![endif]-->
   <!--[if !mso]><!-->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800" rel="stylesheet" type="text/css">
   <style type="text/css">
-    @import url(https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap);
+    @import url(https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800);
 
   </style>
   <!--<![endif]-->
@@ -107,6 +106,11 @@
     :root {
       color-scheme: dark;
       supported-color-schemes: dark;
+    }
+
+    .unsub a {
+      color: #a588c9 !important;
+      text-decoration: underline !important;
     }
 
     body {
@@ -744,7 +748,7 @@
                             <tr>
                               <td align="center" style="font-size:0px;padding:0;word-break:break-word;">
                                 <div style="font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:12px;line-height:19px;text-align:center;color:#8a8496;">You're receiving this because you joined The Edge List at mindbites.gg.<br>
-                                  <a href="{{ unsubscribe_link }}" style="color: #a588c9; text-decoration: underline;">Unsubscribe</a>
+                                  <span class="unsub" style="color: #a588c9;">{{ unsubscribe_link }}</span>
                                 </div>
                               </td>
                             </tr>

@@ -1,15 +1,16 @@
 <!--
   MindBites welcome email for new subscribers (The Edge List).
-  Build: node emails/tools/build.mjs  ->  emails/welcome.html (paste into Shopify Messaging)
+  Build: node emails/basic_email_marketing_retargeting/tools/build.mjs  ->  emails/basic_email_marketing_retargeting/welcome.html (paste into Shopify Messaging)
   Image paths like %%email-hero.jpg%% are replaced with the Shopify Files CDN URLs from
-  emails/images/urls.json by the build script.
+  emails/basic_email_marketing_retargeting/images/urls.json by the build script.
   {{ unsubscribe_link }} and {{ open_tracking_block }} are required by Shopify Messaging.
+  {{ unsubscribe_link }} outputs a complete <a> tag, so never wrap it in href="".
 -->
 <mjml>
   <mj-head>
     <mj-title>You're on The Edge List</mj-title>
     <mj-preview>You're in. Here's your 10% launch perk.</mj-preview>
-    <mj-font name="Inter" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" />
+    <mj-font name="Inter" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800" />
     <mj-raw>
       <meta name="color-scheme" content="dark">
       <meta name="supported-color-schemes" content="dark">
@@ -32,6 +33,7 @@
     </mj-style>
     <mj-style>
       :root { color-scheme: dark; supported-color-schemes: dark; }
+      .unsub a { color: #a588c9 !important; text-decoration: underline !important; }
       body { background: #050407 !important; }
       @media only screen and (max-width: 480px) {
         div.pad-sm > table > tbody > tr > td, td.pad-sm { padding-left: 20px !important; padding-right: 20px !important; }
@@ -158,7 +160,7 @@
       <mj-column border-top="1px solid #1f1a2b" padding-top="24px">
         <mj-text align="center" color="#8a8496" font-size="12px" line-height="19px" padding="0">
           You're receiving this because you joined The Edge List at mindbites.gg.<br>
-          <a href="{{ unsubscribe_link }}" style="color: #a588c9; text-decoration: underline;">Unsubscribe</a>
+          <span class="unsub" style="color: #a588c9;">{{ unsubscribe_link }}</span>
         </mj-text>
         <mj-text align="center" color="#6f6a7c" font-size="11px" line-height="17px" padding="14px 0 0">
           MindBites™ · Gorazdova 14, 120 00 Praha, Czechia<br>

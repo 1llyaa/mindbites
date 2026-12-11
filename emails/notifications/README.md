@@ -56,8 +56,8 @@ Shopify's original stays available under **Revert to default**, so there's no ne
 
 ## Conventions
 
-- Same look as the welcome email (`emails/welcome.mjml`): background `#050407`, cards `#0c0a12` with border `#1f1a2b`, text `#a29db0` / `#f1eff6`, accent `#a588c9`, silver pill button.
+- Same look as the welcome email (`emails/basic_email_marketing_retargeting/welcome.mjml`): background `#050407`, cards `#0c0a12` with border `#1f1a2b`, text `#a29db0` / `#f1eff6`, accent `#a588c9`, silver pill button.
 - Tables + inline styles only (Outlook, Gmail). Colours and styles are Liquid variables at the top of each file.
-- Logo comes from the Shopify Files CDN (`emails/images/urls.json`), not `shop.email_logo_url`.
+- Logo comes from the Shopify Files CDN (`emails/basic_email_marketing_retargeting/images/urls.json`), not `shop.email_logo_url`.
 - All of Shopify's order logic is kept: pending payments, pickup/local delivery, discounts, bundles, refunds, payment terms, and the DE/DK PDF attachments.
 - `emails/` is in `.shopifyignore`, so these files never sync to the theme.
